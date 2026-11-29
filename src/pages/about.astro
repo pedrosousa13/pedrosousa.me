@@ -1,0 +1,73 @@
+---
+import Base from "@layouts/Base.astro";
+import LoopStory from "@components/LoopStory.astro";
+---
+
+<Base title="About" description="Pedro Sousa is a staff software engineer at EF in Luzern.">
+  <section class="wrap p-head">
+    <a class="back" href="/">← Home</a>
+    <div class="grid">
+      <h1>About</h1>
+    </div>
+  </section>
+  <section class="wrap grid bio">
+    <div class="lead">
+      <p>
+        I'm Pedro Sousa, a staff software engineer at{" "}
+        <a href="https://ef.com/">EF Education First</a> in Luzern, Switzerland.
+      </p>
+      <p>
+        I build the content infrastructure behind large multilingual websites, and tools for data
+        that outgrew its container.
+      </p>
+      <p>
+        The Projects on this site are my own. I write about them on the blog.
+      </p>
+    </div>
+    <ul class="links" aria-label="More">
+      <li><a class="btn" href="/work">See the work</a></li>
+      <li><a class="btn alt" href="/blog">Read the blog</a></li>
+      <li><a class="btn alt" href="/contact">Get in touch</a></li>
+    </ul>
+  </section>
+  <LoopStory />
+</Base>
+
+<style>
+  .lead {
+    grid-column: 1 / 8;
+    font-size: clamp(20px, 2vw, 26px);
+    line-height: 1.4;
+    letter-spacing: -0.015em;
+  }
+
+  .lead p {
+    margin: 0 0 0.8em;
+  }
+
+  .lead a {
+    text-decoration-color: var(--red);
+    text-underline-offset: 4px;
+  }
+
+  .links {
+    grid-column: 9 / 13;
+    display: grid;
+    gap: 10px;
+    align-content: start;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .links .btn {
+    width: 100%;
+  }
+
+  @media (max-width: 860px) {
+    .lead,
+    .links {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

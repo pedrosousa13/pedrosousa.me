@@ -1,0 +1,337 @@
+---
+// About's "How I work": one ticket moves through Factory's loop as you
+// scroll. The markup is the finished state (every step done, the whole log),
+// which is what visitors without JavaScript, with reduced motion or on a
+// narrow screen see. The script pins it and plays it back.
+import { LOOP, TICKET } from "../data/loop";
+
+const last = LOOP[LOOP.length - 1];
+const lines = LOOP.flatMap((step, s) => step.log.map(entry => ({ ...entry, step: s })));
+---
+
+<section class="story" id="how-i-work" aria-labelledby="story-title" data-story>
+  <div class="pin">
+    <div class="wrap inner">
+      <div class="head">
+        <h2 id="story-title">How I work</h2>
+        <p>One ticket, start to merge.</p>
+      </div>
+      <div class="lanes">
+        <ol>
+          {
+            LOOP.map((step, i) => (
+              <li class="lane on" data-lane>
+                <span class="name">
+                  {String(i + 1).padStart(2, "0")} · {step.name}
+                </span>
+                <span class="text">{step.text}</span>
+              </li>
+            ))
+          }
+        </ol>
+        <div class="ticket" data-ticket aria-hidden="true">
+          <div>
+            <b>{TICKET.title}</b>
+            <span><span>{TICKET.ref}</span><span class="st" data-state>{last.state}</span></span>
+            <span><span>tests</span><span data-tests>{last.tests}</span></span>
+          </div>
+        </div>
+      </div>
+      <div class="term">
+        <pre data-log>{lines.map(l => <span class={l.tone}>› {l.line}{"\n"}</span>)}</pre>
+        <p>
+          This is Factory, open source. It drives Claude Code, Codex or Pi. <b
+            >The model writes the code; the protocol decides when it is done.</b
+          >
+        </p>
+      </div>
+    </div>
+  </div>
+  <script is:inline type="application/json" data-lines set:html={JSON.stringify(lines)} />
+  <script is:inline type="application/json" data-steps
+    set:html={JSON.stringify(LOOP.map(s => ({ state: s.state, tests: s.tests })))} />
+</section>
+
+<script>
+  const story = document.querySelector<HTMLElement>("[data-story]")!;
+  const lanes = [...story.querySelectorAll<HTMLElement>("[data-lane]")];
+  const state = story.querySelector<HTMLElement>("[data-state]")!;
+  const tests = story.querySelector<HTMLElement>("[data-tests]")!;
+  const log = story.querySelector<HTMLElement>("[data-log]")!;
+  const read = (sel: string) => JSON.parse(story.querySelector(sel)!.textContent!);
+  const lines: { line: string; tone?: string; step: number }[] = read("[data-lines]");
+  const steps: { state: string; tests: string }[] = read("[data-steps]");
+  const finished = log.innerHTML;
+  const playable = matchMedia("(prefers-reduced-motion: no-preference) and (min-width: 760px)");
+  const VISIBLE_LINES = 5;
+  let frame = 0;
+
+  const line = (l: (typeof lines)[number], text = l.line) => {
+    const span = document.createElement("span");
+    if (l.tone) span.className = l.tone;
+    span.textContent = `› ${text}\n`;
+    return span;
+  };
+
+  const update = () => {
+    frame = 0;
+    const r = story.getBoundingClientRect();
+    const p = Math.min(1, Math.max(0, -r.top / (r.height - innerHeight)));
+    const f = p * steps.length;
+    const i = Math.min(steps.length - 1, Math.floor(f));
+    // How far into the current step, 0 to 1: it types that step's lines.
+    const into = Math.min(1, (f - i) * 1.6);
+
+    story.style.setProperty("--at", String(Math.min(steps.length - 1, Math.max(0, f - 0.5))));
+    lanes.forEach((lane, j) => {
+      lane.classList.toggle("on", j === i);
+      lane.classList.toggle("done", j < i);
+    });
+    state.textContent = steps[i].state;
+    tests.textContent = steps[i].tests;
+
+    const own = lines.filter(l => l.step === i);
+    const typedChars = Math.round(into * own.reduce((n, l) => n + l.line.length, 0));
+    let left = typedChars;
+    const shown = lines.filter(l => l.step < i).map(l => line(l));
+    for (const l of own) {
+      if (left <= 0) break;
+      shown.push(line(l, l.line.slice(0, left)));
+      left -= l.line.length;
+    }
+    log.replaceChildren(...shown.slice(-VISIBLE_LINES));
+  };
+
+  const onScroll = () => {
+    if (!frame) frame = requestAnimationFrame(update);
+  };
+
+  const setup = () => {
+    if (!playable.matches) {
+      story.classList.remove("is-live");
+      removeEventListener("scroll", onScroll);
+      lanes.forEach(lane => lane.classList.add("on"));
+      state.textContent = steps[steps.length - 1].state;
+      tests.textContent = steps[steps.length - 1].tests;
+      log.innerHTML = finished;
+      return;
+    }
+    story.classList.add("is-live");
+    addEventListener("scroll", onScroll, { passive: true });
+    update();
+  };
+
+  playable.addEventListener("change", setup);
+  setup();
+</script>
+
+<style>
+  .story {
+    --n: 6;
+    position: relative;
+    margin-top: 96px;
+    background: var(--night);
+    color: var(--chalk);
+  }
+
+  .inner {
+    display: grid;
+    gap: 32px;
+    padding-block: 72px 48px;
+  }
+
+  .head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px 24px;
+  }
+
+  h2 {
+    margin: 0;
+    font: 800 clamp(34px, 5vw, 76px) / 0.95 var(--sans);
+    letter-spacing: -0.05em;
+  }
+
+  .head p {
+    margin: 0;
+    font: 500 12px/1.4 var(--mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--mist);
+  }
+
+  .lanes {
+    position: relative;
+  }
+
+  ol {
+    display: grid;
+    grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-block: 1px solid #222733;
+  }
+
+  .lane {
+    display: grid;
+    align-content: start;
+    gap: 10px;
+    min-height: 260px;
+    padding: 16px 14px;
+    border-right: 1px solid #222733;
+    color: var(--mist);
+    transition:
+      color 0.3s,
+      background-color 0.3s;
+  }
+
+  .lane:last-child {
+    border-right: 0;
+  }
+
+  .name {
+    font: 500 11px/1.4 var(--mono);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .text {
+    font-size: 14px;
+    line-height: 1.4;
+  }
+
+  .lane.on {
+    color: var(--chalk);
+    background: #141824;
+  }
+
+  .lane.on:last-child .name {
+    color: #ff8a6b;
+  }
+
+  .ticket {
+    position: absolute;
+    left: calc(100% / var(--n) * (var(--n) - 1));
+    bottom: 16px;
+    width: calc(100% / var(--n));
+    padding: 0 10px;
+  }
+
+  .ticket > div {
+    display: grid;
+    gap: 6px;
+    padding: 12px 14px;
+    border-radius: 8px;
+    background: var(--chalk);
+    color: #111214;
+    box-shadow: 0 20px 40px -20px #000;
+  }
+
+  .ticket b {
+    font: 700 14px/1.25 var(--sans);
+    letter-spacing: -0.01em;
+  }
+
+  .ticket span {
+    display: flex;
+    justify-content: space-between;
+    gap: 6px;
+    font: 500 11px/1.4 var(--mono);
+    color: #5a6070;
+  }
+
+  .ticket .st {
+    color: #c2261a;
+  }
+
+  .term {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: 28px;
+    align-items: end;
+  }
+
+  pre {
+    margin: 0;
+    font: 13px/1.7 var(--mono);
+    color: var(--mist);
+    white-space: pre-wrap;
+  }
+
+  pre :global(.ok) {
+    color: #7ddba9;
+  }
+
+  pre :global(.hl) {
+    color: #ff8a6b;
+  }
+
+  .term p {
+    margin: 0;
+    max-width: 40ch;
+    font-size: 17px;
+    line-height: 1.45;
+    color: var(--mist);
+  }
+
+  .term b {
+    color: var(--chalk);
+    font-weight: 500;
+  }
+
+  /* Live: pinned for six screens of scroll, the ticket follows --at. */
+  .story.is-live {
+    height: 420svh;
+  }
+
+  .is-live .pin {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    overflow: hidden;
+    display: grid;
+    align-items: center;
+  }
+
+  .is-live .ticket {
+    left: calc(100% / var(--n) * var(--at, 0));
+  }
+
+  .is-live .lane:not(.on) .text {
+    opacity: 0.5;
+  }
+
+  .is-live .lane.done {
+    color: var(--chalk);
+  }
+
+  .is-live pre {
+    height: calc(1.7em * 5);
+    overflow: hidden;
+  }
+
+  @media (max-width: 760px) {
+    ol {
+      grid-template-columns: 1fr;
+    }
+
+    .lane {
+      min-height: 0;
+      border-right: 0;
+      border-bottom: 1px solid #222733;
+    }
+
+    .ticket {
+      position: static;
+      width: auto;
+      padding: 16px 0 0;
+    }
+
+    .term {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
