@@ -26,9 +26,9 @@ export const LOGO_IMAGE = {
 
 export const SOCIALS: SocialObjects = [
   {
-    name: "Github",
+    name: "GitHub",
     href: "https://github.com/pedrosousa13",
-    linkTitle: ` ${SITE.title} on Github`,
+    linkTitle: `${SITE.title} on GitHub`,
     active: true,
   },
   {
