@@ -1,0 +1,50 @@
+---
+// Artwork: a real asset made for the Project, such as a colouring page. It
+// sits on paper so the line art reads.
+import { Image } from "astro:assets";
+import type { Media } from "@lib/content";
+
+export interface Props {
+  media: Extract<Media, { type: "artwork" }>;
+  sizes: string;
+  eager: boolean;
+  decorative: boolean;
+}
+
+const { media, sizes, eager, decorative } = Astro.props;
+---
+
+<div class="paper">
+  <Image
+    src={media.image}
+    alt={decorative ? "" : media.alt}
+    widths={[480, 800, 1200, 1600]}
+    sizes={sizes}
+    loading={eager ? "eager" : "lazy"}
+    fetchpriority={eager ? "high" : undefined}
+  />
+</div>
+
+<style>
+  .paper {
+    display: grid;
+    place-items: center;
+    background: #fff;
+    border-radius: 4px;
+    padding: 4%;
+    box-shadow: 0 24px 40px -24px rgba(0, 0, 0, 0.35);
+  }
+
+  :global(.media.box) > .paper {
+    inset: 6%;
+  }
+
+  img {
+    object-fit: contain;
+  }
+
+  :global(.natural) img {
+    height: auto;
+    max-height: 70vh;
+  }
+</style>

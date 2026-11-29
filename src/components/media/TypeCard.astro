@@ -1,0 +1,134 @@
+---
+// A Type card: the Project's real output set in large type. It has one of
+// three bodies, chosen by which fields the item has: code, rows, or a metric
+// with bars.
+import type { Media } from "@lib/content";
+
+export interface Props {
+  media: Extract<Media, { type: "type-card" }>;
+}
+
+const { media } = Astro.props;
+const { label, code, rows, metric, bars, foot } = media;
+const barMax = Math.max(...(bars ?? []).map(b => b.value));
+const fmt = (v: number) => v.toLocaleString("en", { maximumFractionDigits: 1 });
+---
+
+<div class="tc">
+  {label ? <span class="label">{label}</span> : <span />}
+  {code && <pre class="code">{code}</pre>}
+  {
+    rows && (
+      <div class="rows">
+        {rows.map(([left, right]) => (
+          <div>
+            <span>{left}</span>
+            <span>{right}</span>
+          </div>
+        ))}
+      </div>
+    )
+  }
+  {
+    metric && (
+      <div class="metric">
+        <div class="huge">{metric}</div>
+        {bars && (
+          <div class="bars">
+            {bars.map((b, i) => (
+              <div class:list={{ dim: i > 0 }}>
+                {b.label} · {fmt(b.value)} {b.unit}
+                <span style={{ width: `${(b.value / barMax) * 100}%` }} />
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+    )
+  }
+  <div class="foot">{foot.map(f => <span>{f}</span>)}</div>
+</div>
+
+<style>
+  .tc {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 4cqi;
+    padding: 8% 8% 7%;
+  }
+
+  :global(.natural) > .tc {
+    aspect-ratio: 4 / 3;
+    padding: 0;
+  }
+
+  .label,
+  .foot {
+    font: 500 clamp(9px, 2.4cqi, 13px) / 1.3 var(--mono);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    opacity: 0.72;
+  }
+
+  .foot {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .code {
+    margin: 0;
+    font: 500 clamp(13px, 5.2cqi, 34px) / 1.3 var(--mono);
+    letter-spacing: -0.02em;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  .rows {
+    display: grid;
+    gap: 1.6cqi;
+    font: 500 clamp(11px, 3.8cqi, 26px) / 1.2 var(--mono);
+  }
+
+  .rows div {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding-bottom: 1.2cqi;
+    border-bottom: 1px solid currentColor;
+  }
+
+  .rows div span:last-child {
+    opacity: 0.75;
+    text-align: right;
+  }
+
+  .metric {
+    display: grid;
+    gap: 4cqi;
+  }
+
+  .huge {
+    font: 700 clamp(40px, 17cqi, 150px) / 0.9 var(--sans);
+    letter-spacing: -0.05em;
+  }
+
+  .bars {
+    display: grid;
+    gap: 2cqi;
+    font: 500 clamp(10px, 2.6cqi, 15px) / 1.3 var(--mono);
+  }
+
+  .bars .dim {
+    opacity: 0.55;
+  }
+
+  .bars span {
+    display: block;
+    height: clamp(8px, 3cqi, 20px);
+    margin-top: 0.8cqi;
+    background: currentColor;
+  }
+</style>

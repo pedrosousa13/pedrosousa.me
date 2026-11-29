@@ -1,0 +1,33 @@
+---
+// A Scene: a real Screenshot in a made setting. It is shown full bleed.
+import { Image } from "astro:assets";
+import type { Media } from "@lib/content";
+
+export interface Props {
+  media: Extract<Media, { type: "scene" }>;
+  sizes: string;
+  eager: boolean;
+  decorative: boolean;
+}
+
+const { media, sizes, eager, decorative } = Astro.props;
+---
+
+<Image
+  src={media.image}
+  alt={decorative ? "" : media.alt}
+  widths={[480, 800, 1200, 1536]}
+  sizes={sizes}
+  loading={eager ? "eager" : "lazy"}
+  fetchpriority={eager ? "high" : undefined}
+/>
+
+<style>
+  img {
+    object-fit: cover;
+  }
+
+  :global(.natural) > img {
+    height: auto;
+  }
+</style>
