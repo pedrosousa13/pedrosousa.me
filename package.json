@@ -25,6 +25,8 @@
     "@astrojs/rss": "^4.0.19",
     "@carouseldeck/react": "^1.5.4",
     "@drawerdeck/react": "^0.1.0-beta.1",
+    "@fontsource-variable/geist-mono": "^5.3.0",
+    "@fontsource-variable/inter-tight": "^5.3.0",
     "@playdeck/react": "^1.4.0",
     "@resvg/resvg-js": "^2.6.2",
     "astro": "^7.4.8",

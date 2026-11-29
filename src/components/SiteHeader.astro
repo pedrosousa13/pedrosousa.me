@@ -1,0 +1,101 @@
+---
+export interface Props {
+  overlay?: boolean;
+}
+
+const { overlay = false } = Astro.props;
+
+const LINKS = [
+  { href: "/work", label: "Work" },
+  { href: "/blog", label: "Blog" },
+  { href: "/about", label: "About" },
+  { href: "/contact", label: "Contact" },
+  { href: "/search", label: "Search" },
+];
+
+const path = Astro.url.pathname.replace(/\/$/, "") || "/";
+const isCurrent = (href: string) => path === href || path.startsWith(`${href}/`);
+---
+
+<header class:list={["site", { overlay }]}>
+  <nav class="wrap" aria-label="Main">
+    <a class="me" href="/" aria-current={path === "/" ? "page" : undefined}>Pedro Sousa</a>
+    <ul>
+      {
+        LINKS.map(({ href, label }) => (
+          <li>
+            <a href={href} aria-current={isCurrent(href) ? "page" : undefined}>
+              {label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+</header>
+
+<style>
+  .site {
+    position: relative;
+    z-index: 10;
+    padding-top: env(safe-area-inset-top, 0px);
+  }
+
+  .site.overlay {
+    position: absolute;
+    inset: 0 0 auto;
+    color: var(--chalk);
+  }
+
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px 24px;
+    padding-block: 22px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .overlay nav {
+    border-bottom-color: transparent;
+  }
+
+  a {
+    text-decoration: none;
+  }
+
+  .me {
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    view-transition-name: site-name;
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 24px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  ul a:hover,
+  ul a[aria-current="page"] {
+    color: var(--red);
+  }
+
+  .overlay ul a:hover,
+  .overlay ul a[aria-current="page"] {
+    color: #fff;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  @media (max-width: 520px) {
+    ul {
+      gap: 6px 16px;
+      font-size: 15px;
+    }
+  }
+</style>

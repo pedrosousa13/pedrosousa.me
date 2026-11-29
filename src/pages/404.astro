@@ -1,0 +1,34 @@
+---
+import Base from "@layouts/Base.astro";
+---
+
+<Base title="Not found">
+  <section class="wrap p-head">
+    <p class="lbl">404</p>
+    <div class="grid">
+      <h1>This page is not here.</h1>
+    </div>
+    <p class="lead">It may have moved when the blog came to pedrosousa.me.</p>
+    <p class="actions">
+      <a class="btn" href="/">Home</a>
+      <a class="btn alt" href="/blog">Blog</a>
+      <a class="btn alt" href="/search">Search</a>
+    </p>
+  </section>
+</Base>
+
+<style>
+  .lead {
+    margin: 28px 0 0;
+    max-width: 40ch;
+    font-size: 19px;
+    color: var(--grey);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 32px 0 0;
+  }
+</style>
