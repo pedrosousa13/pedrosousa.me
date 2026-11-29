@@ -264,6 +264,10 @@ const repoName = (repo: string) => repo.split("/")[1];
   }
 
   @media (max-width: 860px) {
+    :global(.hero) {
+      aspect-ratio: 4 / 3;
+    }
+
     .lead,
     aside {
       grid-column: 1 / -1;
