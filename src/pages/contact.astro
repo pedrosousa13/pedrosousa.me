@@ -1,0 +1,434 @@
+---
+// The contact form posts to the Worker at /api/contact (worker/contact.ts).
+// Without JavaScript it is a normal form post: the Worker redirects back to
+// /contact?sent=1#sent or /contact?error=<code>#error-<code>, and CSS
+// (:target) shows the matching text. With JavaScript, the script below loads
+// Turnstile, sends the form with fetch, and keeps what the visitor typed on an
+// error. No email address is published anywhere on the site.
+import Base from "@layouts/Base.astro";
+
+// Cloudflare's always-pass test sitekey unless the build sets the real one.
+// Its tokens fail against a real secret, so a build without it cannot send.
+const sitekey =
+  import.meta.env.PUBLIC_TURNSTILE_SITEKEY || "1x00000000000000000000AA";
+---
+
+<Base title="Contact" description="Write to Pedro Sousa.">
+  <section class="wrap p-head">
+    <a class="back" href="/">
+      ← Home
+    </a>
+    <div class="grid">
+      <h1>Contact</h1>
+    </div>
+  </section>
+
+  <section class="wrap grid contact">
+    <div class="intro">
+      <p>
+        Questions about a Project, a Post, or something else? Write here and I
+        reply by email.
+      </p>
+    </div>
+
+    <div class="form-col">
+      <div id="sent" class="status ok" tabindex="-1">
+        <p>
+          <strong>Thank you. Your message is on its way.</strong> I reply to the
+          email address you gave.
+        </p>
+      </div>
+      <div id="error-input" class="status error" tabindex="-1">
+        <p>
+          <strong>Your message was not sent, and it could not be kept.</strong>{" "}
+          Please write it again, with an email address I can reply to and up to
+          5,000 characters.
+        </p>
+      </div>
+      <div id="error-check" class="status error" tabindex="-1">
+        <p>
+          <strong>Your message was not sent, and it could not be kept.</strong>{" "}
+          The spam check did not pass. It needs JavaScript; please turn it on,
+          wait for the check to finish, and send again.
+        </p>
+      </div>
+      <div id="error-busy" class="status error" tabindex="-1">
+        <p>
+          <strong>Your message was not sent, and it could not be kept.</strong>{" "}
+          Too many messages came from your network in a short time. Please wait
+          a minute and write it again.
+        </p>
+      </div>
+      <div id="error-send" class="status error" tabindex="-1">
+        <p>
+          <strong>Your message was not sent, and it could not be kept.</strong>{" "}
+          Something went wrong on my side. Please try again later.
+        </p>
+      </div>
+
+      <form class="form" method="post" action="/api/contact" data-contact>
+        <div class="field">
+          <label for="contact-name">
+            Name <span>(optional)</span>
+          </label>
+          <input
+            id="contact-name"
+            name="name"
+            type="text"
+            maxlength="100"
+            autocomplete="name"
+          />
+        </div>
+        <div class="field">
+          <label for="contact-email">Email</label>
+          <input
+            id="contact-email"
+            name="email"
+            type="email"
+            required
+            maxlength="254"
+            autocomplete="email"
+            aria-describedby="contact-email-hint"
+          />
+          <p id="contact-email-hint" class="hint">
+            Only used to reply to you.
+          </p>
+        </div>
+        <div class="field">
+          <label for="contact-message">Message</label>
+          <textarea
+            id="contact-message"
+            name="message"
+            required
+            maxlength="5000"
+            rows="8"
+            aria-describedby="contact-message-hint"
+          ></textarea>
+          <p id="contact-message-hint" class="hint">
+            Up to 5,000 characters.
+          </p>
+        </div>
+        <div class="trap" aria-hidden="true">
+          <label for="contact-x7q">Leave this field empty</label>
+          <input
+            id="contact-x7q"
+            name="x7q_k2m"
+            type="text"
+            tabindex="-1"
+            autocomplete="off"
+          />
+        </div>
+        <div
+          class="cf-turnstile"
+          data-sitekey={sitekey}
+          data-size="flexible"
+        ></div>
+        <noscript>
+          <p class="hint">
+            The spam check needs JavaScript. Please turn it on for this page to
+            send a message.
+          </p>
+        </noscript>
+        <p class="hint" data-copy-hint>
+          Long message? Copy it first, just in case.
+        </p>
+        <div
+          class="feedback"
+          data-feedback
+          role="status"
+          aria-live="polite"
+          tabindex="-1"
+        ></div>
+        <p class="hint" data-send-hint hidden></p>
+        <button class="btn" type="submit" data-send>
+          Send message
+        </button>
+      </form>
+      <div
+        class="status ok done"
+        data-done
+        role="status"
+        aria-live="polite"
+        tabindex="-1"
+        hidden
+      ></div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  type Outcome =
+    "sent" | "error-input" | "error-check" | "error-busy" | "error-send";
+  type Turnstile = { reset(): void };
+
+  const form = document.querySelector<HTMLFormElement>("[data-contact]")!;
+  const button = form.querySelector<HTMLButtonElement>("[data-send]")!;
+  const hint = form.querySelector<HTMLElement>("[data-send-hint]")!;
+  const feedback = form.querySelector<HTMLElement>("[data-feedback]")!;
+  const done = document.querySelector<HTMLElement>("[data-done]")!;
+  const widget = form.querySelector<HTMLElement>(".cf-turnstile")!;
+
+  const WAITING = "Waiting for the spam check…";
+  const ERRORS: Record<Exclude<Outcome, "sent">, string> = {
+    "error-input":
+      "Please check your email address, and keep the message to 5,000 characters or fewer.",
+    "error-check":
+      "The spam check did not pass. Please wait for it to finish, then send again.",
+    "error-busy":
+      "Too many messages came from your network in a short time. Please wait a minute.",
+    "error-send":
+      "Something went wrong on my side or with the connection. Please try again in a moment.",
+  };
+
+  let hasToken = false;
+  let sending = false;
+  let hintText = WAITING;
+
+  // What the visitor typed stays in the form on an error now.
+  form.querySelector<HTMLElement>("[data-copy-hint]")!.hidden = true;
+  button.setAttribute("aria-describedby", "contact-send-hint");
+  hint.id = "contact-send-hint";
+
+  const update = () => {
+    button.disabled = sending || !hasToken;
+    hint.textContent = hintText;
+    hint.hidden = sending || hasToken;
+  };
+
+  const show = (
+    el: HTMLElement,
+    kind: "ok" | "error",
+    title: string,
+    text: string
+  ) => {
+    const p = document.createElement("p");
+    const strong = document.createElement("strong");
+    strong.textContent = title;
+    p.append(strong, ` ${text}`);
+    el.classList.remove("ok", "error", "quiet");
+    el.classList.add("status", kind);
+    el.replaceChildren(p);
+    el.hidden = false;
+    el.focus();
+  };
+
+  const setFields = (off: boolean) => {
+    for (const el of form.elements) {
+      if (el !== button) (el as HTMLInputElement).disabled = off;
+    }
+  };
+
+  const send = async (data: FormData): Promise<Outcome> => {
+    try {
+      const res = await fetch(form.action, {
+        method: "POST",
+        body: data,
+        headers: { Accept: "application/json" },
+        signal: AbortSignal.timeout(30000),
+      });
+      if (!(res.headers.get("Content-Type") ?? "").includes("application/json"))
+        return "error-send";
+      const { outcome } = (await res.json()) as { outcome?: string };
+      return outcome === "sent" || (outcome && outcome in ERRORS)
+        ? (outcome as Outcome)
+        : "error-send";
+    } catch {
+      return "error-send";
+    }
+  };
+
+  form.addEventListener("submit", async event => {
+    event.preventDefault();
+    if (sending || !hasToken) return;
+    // FormData skips disabled fields, so read it first.
+    const data = new FormData(form);
+    sending = true;
+    setFields(true);
+    form.setAttribute("aria-busy", "true");
+    button.textContent = "Sending…";
+    feedback.className = "feedback quiet";
+    feedback.textContent = "Sending your message…";
+    update();
+
+    const outcome = await send(data);
+    sending = false;
+    form.removeAttribute("aria-busy");
+    button.textContent = "Send message";
+    feedback.textContent = "";
+    if (outcome === "sent") {
+      form.hidden = true;
+      show(
+        done,
+        "ok",
+        "Thank you. Your message is on its way.",
+        "I reply by email."
+      );
+      return;
+    }
+    setFields(false);
+    // A token works once.
+    hasToken = false;
+    hintText = WAITING;
+    (window as unknown as { turnstile?: Turnstile }).turnstile?.reset();
+    update();
+    show(feedback, "error", "Your message was not sent.", ERRORS[outcome]);
+  });
+
+  Object.assign(window, {
+    contactCheckDone: () => {
+      hasToken = true;
+      update();
+    },
+    contactCheckExpired: () => {
+      hasToken = false;
+      hintText = WAITING;
+      update();
+    },
+    contactCheckError: () => {
+      hasToken = false;
+      hintText =
+        "The spam check could not finish. Please wait a moment, or reload the page.";
+      update();
+    },
+  });
+  widget.dataset.callback = "contactCheckDone";
+  widget.dataset.expiredCallback = "contactCheckExpired";
+  widget.dataset.errorCallback = "contactCheckError";
+  widget.dataset.theme = matchMedia("(prefers-color-scheme: dark)").matches
+    ? "dark"
+    : "light";
+
+  // Turnstile reads the callbacks above when it renders, so it loads last.
+  const api = document.createElement("script");
+  api.src = "https://challenges.cloudflare.com/turnstile/v0/api.js";
+  api.async = true;
+  document.head.append(api);
+  update();
+</script>
+
+<style>
+  .intro {
+    grid-column: 1 / 5;
+    font-size: 19px;
+    line-height: 1.45;
+    color: var(--grey);
+  }
+
+  .intro p {
+    margin: 0;
+  }
+
+  .form-col {
+    grid-column: 6 / 13;
+  }
+
+  .form {
+    display: grid;
+    gap: 22px;
+  }
+
+  .field {
+    display: grid;
+    gap: 6px;
+  }
+
+  label {
+    font: 500 11px/1.4 var(--mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  label span {
+    color: var(--grey);
+  }
+
+  input,
+  textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--rule);
+    border-bottom-color: var(--ink);
+    border-radius: 6px 6px 0 0;
+    background: var(--wash);
+    color: var(--ink);
+    font: 400 17px/1.45 var(--sans);
+  }
+
+  textarea {
+    resize: vertical;
+    min-height: 180px;
+  }
+
+  input:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--red);
+    outline-offset: 0;
+  }
+
+  .hint {
+    margin: 0;
+    font-size: 14px;
+    color: var(--grey);
+  }
+
+  .trap {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  .btn {
+    justify-self: start;
+    padding-inline: 22px;
+  }
+
+  .btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  .btn:disabled:hover {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--paper);
+  }
+
+  .status {
+    display: none;
+    margin-bottom: 24px;
+    padding: 14px 16px;
+    border-left: 3px solid var(--green);
+    background: var(--wash);
+  }
+
+  .status:target,
+  .feedback.status,
+  .done:not([hidden]) {
+    display: block;
+  }
+
+  .status.error {
+    border-left-color: var(--red);
+  }
+
+  .status p {
+    margin: 0;
+  }
+
+  .feedback.quiet {
+    color: var(--grey);
+  }
+
+  @media (max-width: 860px) {
+    .intro,
+    .form-col {
+      grid-column: 1 / -1;
+    }
+
+    .intro {
+      margin-bottom: 28px;
+    }
+  }
+</style>

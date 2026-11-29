@@ -13,7 +13,8 @@
     "format": "prettier --write .",
     "cz": "cz",
     "prepare": "husky",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "test:worker": "node --test worker/contact.test.ts"
   },
   "engines": {
     "node": "24.x"

@@ -1,0 +1,35 @@
+// pedrosousa.me: static assets from dist, plus a small Worker for the
+// contact form (worker/index.ts). The Worker runs only for /api/*; every page
+// is served as a static asset. psousa.dev redirects here through Cloudflare
+// Redirect Rules (see the README). No request logs, no workers.dev or preview
+// URLs.
+{
+  "name": "pedrosousa-me",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-11-17",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
+  },
+  // No destination_address here: the Worker sends to the CONTACT_TO secret,
+  // which must be a verified destination address in this account.
+  "send_email": [{ "name": "EMAIL" }],
+  // At most 5 contact messages per IP address per minute, per location.
+  "ratelimits": [
+    {
+      "name": "CONTACT_LIMITER",
+      "namespace_id": "1002",
+      "simple": { "limit": 5, "period": 60 }
+    }
+  ],
+  // Secrets (wrangler secret put): TURNSTILE_SECRET, CONTACT_FROM, CONTACT_TO.
+  "vars": {
+    // The hostnames Turnstile may report, comma-separated.
+    "ALLOWED_HOSTNAMES": "pedrosousa.me"
+  },
+  "observability": { "enabled": false },
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "pedrosousa.me", "custom_domain": true }]
+}
