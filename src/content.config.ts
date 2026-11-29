@@ -81,6 +81,10 @@ const projects = defineCollection({
       repos: z.array(z.string()).default([]),
       cover: media,
       gallery: z.array(media).default([]),
+      // A real capture of the Project in use: public/recordings/<file>.webm and .mp4.
+      recording: z
+        .object({ file: z.string(), poster: image(), alt: z.string() })
+        .optional(),
       packages: z
         .array(
           z.object({

@@ -15,6 +15,10 @@ cover:
     - { label: lnpm add, value: 33.9, unit: ms }
     - { label: yalc add, value: 398.5, unit: ms }
   foot: [Intel N150 · 101 files, 10 runs]
+recording:
+  file: lnpm
+  poster: ../../assets/projects/lnpm/recording.jpg
+  alt: Publishing a library, adding it to an app, then pushing a change
 ---
 
 lnpm is one Go binary for the loop where you edit a library and check it against an app that uses it. `lnpm publish` files a copy of the package in a store on your machine. `lnpm add` puts that copy into the app as real files, not a symlink, so the app resolves it the way it will resolve the package from npm. `lnpm push` updates every linked app.
