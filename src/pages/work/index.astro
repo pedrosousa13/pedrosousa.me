@@ -1,0 +1,54 @@
+---
+import Base from "@layouts/Base.astro";
+import ProjectCard from "@components/ProjectCard.astro";
+import { getProjects } from "@lib/content";
+
+const projects = await getProjects();
+---
+
+<Base title="Work" description="Every Project Pedro Sousa builds and looks after.">
+  <section class="wrap p-head">
+    <a class="back" href="/">← Home</a>
+    <div class="grid">
+      <h1>Work</h1>
+      <div class="meta">
+        <span class="lbl">{projects.length} Projects</span>
+      </div>
+    </div>
+  </section>
+  <section class="wrap">
+    <div class="cards">
+      {
+        projects.map((project, i) => (
+          <ProjectCard
+            project={project}
+            eager={i < 3}
+            sizes="(max-width: 520px) 100vw, (max-width: 860px) 50vw, 400px"
+          />
+        ))
+      }
+    </div>
+  </section>
+</Base>
+
+<style>
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 40px var(--gap);
+    padding-top: 18px;
+    border-top: 1px solid var(--ink);
+  }
+
+  @media (max-width: 860px) {
+    .cards {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .cards {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

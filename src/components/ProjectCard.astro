@@ -1,0 +1,86 @@
+---
+import Media from "@components/media/Media.astro";
+import { projectUrl, type Project } from "@lib/content";
+import { vtName } from "@lib/vt";
+
+export interface Props {
+  project: Project;
+  sizes: string;
+  eager?: boolean;
+}
+
+const { project, sizes, eager } = Astro.props;
+const { name, kind, status, summary, cover, color, ink } = project.data;
+---
+
+<a class="card" href={projectUrl(project.id)}>
+  <Media
+    media={cover}
+    color={color}
+    ink={ink}
+    sizes={sizes}
+    eager={eager}
+    decorative
+    vt={vtName("project-media", project.id)}
+    class="card-media"
+  />
+  <div class="t">
+    <h3 style={{ viewTransitionName: vtName("project-title", project.id) }}>{name}</h3>
+    <span class="k">{status === "coming-soon" ? <span class="soon">Coming soon</span> : kind}</span>
+  </div>
+  <p>{summary}</p>
+</a>
+
+<style>
+  .card {
+    display: grid;
+    gap: 12px;
+    align-content: start;
+    text-decoration: none;
+  }
+
+  .card :global(.card-media) {
+    aspect-ratio: 4 / 3;
+  }
+
+  .card :global(.card-media > *) {
+    transition: transform 0.5s var(--ease);
+  }
+
+  .card:hover :global(.card-media > *) {
+    transform: scale(1.025);
+  }
+
+  .t {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+  }
+
+  h3 {
+    margin: 0;
+    font: 600 19px/1.2 var(--sans);
+    letter-spacing: -0.015em;
+    width: fit-content;
+  }
+
+  .card:hover h3 {
+    color: var(--red);
+  }
+
+  .k {
+    font: 500 11px/1.4 var(--mono);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--grey);
+    white-space: nowrap;
+  }
+
+  p {
+    margin: 0;
+    color: var(--grey);
+    font-size: 15px;
+    line-height: 1.45;
+  }
+</style>

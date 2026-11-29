@@ -1,0 +1,279 @@
+---
+import { render } from "astro:content";
+import Base from "@layouts/Base.astro";
+import Media from "@components/media/Media.astro";
+import {
+  formatDate,
+  getDecisions,
+  getProjectPost,
+  getProjects,
+  postUrl,
+  type Project,
+} from "@lib/content";
+import { vtName } from "@lib/vt";
+
+export async function getStaticPaths() {
+  return (await getProjects()).map(project => ({
+    params: { slug: project.id },
+    props: { project },
+  }));
+}
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+const { name, kind, status, summary, color, ink, cover, gallery, site, links, packages } =
+  project.data;
+const { Content } = await render(project);
+const decisions = await getDecisions(project);
+const post = await getProjectPost(project);
+const comingSoon = status === "coming-soon";
+const repoName = (repo: string) => repo.split("/")[1];
+---
+
+<Base title={name} description={summary}>
+  <article data-pagefind-body>
+    <section class="wrap p-head">
+      <a class="back" href="/work" data-pagefind-ignore>← All work</a>
+      <div class="grid">
+        <h1 style={{ viewTransitionName: vtName("project-title", project.id) }}>{name}</h1>
+        <div class="meta">
+          <span class="lbl">{kind}</span>
+          {comingSoon && <span class="lbl soon">Coming soon</span>}
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <Media
+        media={cover}
+        color={color}
+        ink={ink}
+        sizes="(max-width: 1280px) 100vw, 1240px"
+        eager
+        vt={vtName("project-media", project.id)}
+        class="hero"
+      />
+    </div>
+
+    <section class="wrap grid body">
+      <div class="lead">
+        <Content />
+      </div>
+      <aside aria-label="Links">
+        {
+          site ? (
+            <a class="btn" href={site.url}>
+              {site.label} <span aria-hidden="true">↗</span>
+            </a>
+          ) : (
+            comingSoon && <span class="btn alt">Coming soon to the App Store</span>
+          )
+        }
+        {
+          links.map(link => (
+            <a class="btn alt" href={link.url}>
+              {link.label} <span aria-hidden="true">↗</span>
+            </a>
+          ))
+        }
+      </aside>
+    </section>
+
+    {
+      gallery.length > 0 && (
+        <section class="wrap gallery" aria-label={`${name} gallery`}>
+          {gallery.map(item => (
+            <Media
+              media={item}
+              color={color}
+              ink={ink}
+              fit="natural"
+              sizes="(max-width: 860px) 100vw, 610px"
+            />
+          ))}
+        </section>
+      )
+    }
+
+    {
+      packages && (
+        <section class="wrap block">
+          <div class="sec-h">
+            <h2>Packages</h2>
+            <span class="lbl">{packages.length}</span>
+          </div>
+          <ul class="pk">
+            {packages.map(pkg => (
+              <li>
+                <a href={pkg.url}>
+                  <b>{pkg.name}</b>
+                  <span>{pkg.summary}</span>
+                  <span class="lbl">
+                    {new URL(pkg.url).host} <span aria-hidden="true">↗</span>
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+
+    {
+      decisions.length > 0 && (
+        <section class="wrap block" data-pagefind-ignore>
+          <div class="sec-h">
+            <h2>Decisions</h2>
+            <span class="lbl">{decisions.length}</span>
+          </div>
+          <ul class="index dec">
+            {decisions.map(({ data }) => (
+              <li>
+                <a href={data.url}>
+                  <span class="k start">
+                    <time datetime={data.date.toISOString().slice(0, 10)}>{formatDate(data.date)}</time>
+                  </span>
+                  <span class="n">{data.title}</span>
+                  <span class="k">{repoName(data.repo)}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+
+    {
+      post && (
+        <section class="wrap block" data-pagefind-ignore>
+          <div class="sec-h">
+            <h2>From the blog</h2>
+          </div>
+          <ul class="index posts">
+            <li>
+              <a href={postUrl(post.id)}>
+                <span class="k start">{formatDate(post.data.pubDatetime)}</span>
+                <span class="n">{post.data.title}</span>
+              </a>
+            </li>
+          </ul>
+        </section>
+      )
+    }
+  </article>
+</Base>
+
+<style>
+  :global(.hero) {
+    aspect-ratio: 16 / 8;
+    border-radius: 6px;
+  }
+
+  .body {
+    padding-block: 40px 8px;
+  }
+
+  .lead {
+    grid-column: 1 / 8;
+    font-size: 21px;
+    line-height: 1.45;
+    letter-spacing: -0.01em;
+    text-wrap: pretty;
+  }
+
+  .lead :global(p) {
+    margin: 0 0 0.8em;
+  }
+
+  .lead :global(code) {
+    font: 0.85em var(--mono);
+    padding: 1px 5px;
+    border-radius: 4px;
+    background: var(--wash);
+  }
+
+  aside {
+    grid-column: 9 / 13;
+    display: grid;
+    gap: 10px;
+    align-content: start;
+  }
+
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--gap);
+    align-items: start;
+    margin-top: 32px;
+  }
+
+  .gallery > :global(:only-child) {
+    grid-column: 1 / -1;
+  }
+
+  .block {
+    margin-top: 56px;
+  }
+
+  .pk {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--gap);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .pk a {
+    display: grid;
+    gap: 4px;
+    padding-block: 14px;
+    border-top: 1px solid var(--rule);
+    text-decoration: none;
+  }
+
+  .pk a:hover b {
+    color: var(--red);
+  }
+
+  .pk b {
+    font-weight: 600;
+  }
+
+  .pk span {
+    color: var(--grey);
+    font-size: 14px;
+  }
+
+  .dec li > a {
+    grid-template-columns: 2fr 8fr 2fr;
+  }
+
+  .posts li > a {
+    grid-template-columns: 2fr 10fr;
+  }
+
+  @media (max-width: 860px) {
+    .lead,
+    aside {
+      grid-column: 1 / -1;
+    }
+
+    aside {
+      margin-top: 20px;
+    }
+
+    .gallery,
+    .pk {
+      grid-template-columns: 1fr;
+    }
+
+    .dec li > a,
+    .posts li > a {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
