@@ -1,0 +1,79 @@
+---
+import Base from "@layouts/Base.astro";
+---
+
+<Base title="Search" description="Search Posts and Projects.">
+  <link slot="head" rel="stylesheet" href="/pagefind/pagefind-ui.css" />
+  <section class="wrap p-head">
+    <a class="back" href="/">← Home</a>
+    <div class="grid">
+      <h1>Search</h1>
+      <div class="meta"><span class="lbl">Posts and Projects</span></div>
+    </div>
+  </section>
+  <section class="wrap">
+    <div id="search" class="search"></div>
+    <noscript>
+      <p class="nojs">
+        Search needs JavaScript. Every Post is listed on <a href="/blog">the blog</a>, and every
+        Project on <a href="/work">the work page</a>.
+      </p>
+    </noscript>
+  </section>
+  {/* Pagefind is self-hosted: `pagefind --site dist` writes /pagefind after the build. */}
+  <script is:inline src="/pagefind/pagefind-ui.js"></script>
+  <script is:inline>
+    const ui = new PagefindUI({
+      element: "#search",
+      showImages: false,
+      showSubResults: true,
+      autofocus: true,
+      translations: { placeholder: "Search Posts and Projects" },
+    });
+    const q = new URLSearchParams(location.search).get("q");
+    if (q) ui.triggerSearch(q);
+  </script>
+</Base>
+
+<style>
+  .search {
+    --pagefind-ui-scale: 0.9;
+    --pagefind-ui-primary: var(--red);
+    --pagefind-ui-text: var(--ink);
+    --pagefind-ui-background: var(--paper);
+    --pagefind-ui-border: var(--ink);
+    --pagefind-ui-tag: var(--wash);
+    --pagefind-ui-border-width: 1px;
+    --pagefind-ui-border-radius: 6px;
+    --pagefind-ui-font: var(--sans);
+    padding-top: 18px;
+    border-top: 1px solid var(--ink);
+  }
+
+  .search :global(.pagefind-ui__result-title) {
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  .search :global(.pagefind-ui__result-link:hover) {
+    color: var(--red);
+  }
+
+  .search :global(.pagefind-ui__result-excerpt),
+  .search :global(.pagefind-ui__message) {
+    color: var(--grey);
+  }
+
+  .search :global(mark) {
+    background: none;
+    color: var(--ink);
+    font-weight: 650;
+    text-decoration: underline var(--red) 2px;
+    text-underline-offset: 3px;
+  }
+
+  .nojs {
+    font-size: 19px;
+    max-width: 52ch;
+  }
+</style>
