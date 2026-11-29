@@ -130,6 +130,16 @@ const pad = (n: number) => String(n).padStart(2, "0");
     addEventListener("resize", measure);
   };
 
+  // Tabbing to a card that is off to the side scrolls the page to it, instead
+  // of letting the browser scroll the clipped pin sideways.
+  track.addEventListener("focusin", event => {
+    if (!gal.classList.contains("is-pinned")) return;
+    pin.scrollLeft = 0;
+    const i = slides.findIndex(slide => slide.contains(event.target as Node));
+    const top = gal.getBoundingClientRect().top + scrollY;
+    scrollTo({ top: top + (i / (slides.length - 1)) * distance, behavior: "instant" });
+  });
+
   still.addEventListener("change", setup);
   setup();
 </script>
