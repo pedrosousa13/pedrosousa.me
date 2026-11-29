@@ -1,0 +1,258 @@
+[
+  {
+    "id": "pedrosousa13/factory#0001",
+    "repo": "pedrosousa13/factory",
+    "number": 1,
+    "title": "The factory loop runs as an interactive session, not a headless daemon",
+    "date": "2026-07-28",
+    "url": "https://github.com/pedrosousa13/factory/blob/main/docs/adr/0001-interactive-loop-session.md"
+  },
+  {
+    "id": "pedrosousa13/playdeck#0001",
+    "repo": "pedrosousa13/playdeck",
+    "number": 1,
+    "title": "Structural CSS ships inline, not as a stylesheet",
+    "date": "2026-07-29",
+    "url": "https://github.com/pedrosousa13/playdeck/blob/main/docs/adr/0001-structural-css-ships-inline.md"
+  },
+  {
+    "id": "pedrosousa13/playdeck#0002",
+    "repo": "pedrosousa13/playdeck",
+    "number": 2,
+    "title": "A measurement the library publishes is an output, not a token",
+    "date": "2026-07-29",
+    "url": "https://github.com/pedrosousa13/playdeck/blob/main/docs/adr/0002-published-measurements-are-outputs.md"
+  },
+  {
+    "id": "pedrosousa13/playdeck#0004",
+    "repo": "pedrosousa13/playdeck",
+    "number": 4,
+    "title": "Cross-provider options live on Root, not in a per-provider bag",
+    "date": "2026-08-06",
+    "url": "https://github.com/pedrosousa13/playdeck/blob/main/docs/adr/0004-cross-provider-options-live-on-root.md"
+  },
+  {
+    "id": "pedrosousa13/playdeck#0005",
+    "repo": "pedrosousa13/playdeck",
+    "number": 5,
+    "title": "The shortcut layer owns its keys on a focused range input",
+    "date": "2026-08-09",
+    "url": "https://github.com/pedrosousa13/playdeck/blob/main/docs/adr/0005-the-shortcut-layer-owns-its-keys-on-a-range-input.md"
+  },
+  {
+    "id": "pedrosousa13/lnpm#0001",
+    "repo": "pedrosousa13/lnpm",
+    "number": 1,
+    "title": "Swallowed errors that widen a publish are bugs; ones that narrow it are not",
+    "date": "2026-08-19",
+    "url": "https://github.com/pedrosousa13/lnpm/blob/main/docs/adr/0001-swallowed-errors-that-widen-a-publish-are-bugs.md"
+  },
+  {
+    "id": "pedrosousa13/lnpm#0002",
+    "repo": "pedrosousa13/lnpm",
+    "number": 2,
+    "title": "`latest` is not a garbage collection root",
+    "date": "2026-08-21",
+    "url": "https://github.com/pedrosousa13/lnpm/blob/main/docs/adr/0002-latest-is-not-a-garbage-collection-root.md"
+  },
+  {
+    "id": "pedrosousa13/lnpm#0003",
+    "repo": "pedrosousa13/lnpm",
+    "number": 3,
+    "title": "Ignore patterns glob with doublestar, and take its whole syntax with them",
+    "date": "2026-08-22",
+    "url": "https://github.com/pedrosousa13/lnpm/blob/main/docs/adr/0003-ignore-patterns-glob-with-doublestar-syntax-and-all.md"
+  },
+  {
+    "id": "pedrosousa13/lnpm#0004",
+    "repo": "pedrosousa13/lnpm",
+    "number": 4,
+    "title": "The `main` entry point outranks the maintainer's own ignore patterns",
+    "date": "2026-08-23",
+    "url": "https://github.com/pedrosousa13/lnpm/blob/main/docs/adr/0004-the-main-entry-point-outranks-the-maintainers-own-ignore-patterns.md"
+  },
+  {
+    "id": "pedrosousa13/lnpm#0005",
+    "repo": "pedrosousa13/lnpm",
+    "number": 5,
+    "title": "The manifest is unexcludable, and a pack that lost it fails rather than ships",
+    "date": "2026-08-23",
+    "url": "https://github.com/pedrosousa13/lnpm/blob/main/docs/adr/0005-the-manifest-is-unexcludable-and-a-pack-without-one-fails.md"
+  },
+  {
+    "id": "pedrosousa13/lnpm#0006",
+    "repo": "pedrosousa13/lnpm",
+    "number": 6,
+    "title": "A pinned link follows no channel, and nothing but the user moves it off",
+    "date": "2026-08-26",
+    "url": "https://github.com/pedrosousa13/lnpm/blob/main/docs/adr/0006-a-pinned-link-follows-no-channel-and-nothing-but-the-user-moves-it-off.md"
+  },
+  {
+    "id": "pedrosousa13/lnpm#0007",
+    "repo": "pedrosousa13/lnpm",
+    "number": 7,
+    "title": "The store's content hash is a consistency control, not tamper evidence",
+    "date": "2026-08-26",
+    "url": "https://github.com/pedrosousa13/lnpm/blob/main/docs/adr/0007-the-stores-content-hash-is-a-consistency-control-not-tamper-evidence.md"
+  },
+  {
+    "id": "pedrosousa13/lnpm#0008",
+    "repo": "pedrosousa13/lnpm",
+    "number": 8,
+    "title": "The release signing key's indefinite validity is accepted risk",
+    "date": "2026-08-28",
+    "url": "https://github.com/pedrosousa13/lnpm/blob/main/docs/adr/0008-the-release-signing-keys-indefinite-validity-is-accepted-risk.md"
+  },
+  {
+    "id": "pedrosousa13/playdeck#0006",
+    "repo": "pedrosousa13/playdeck",
+    "number": 6,
+    "title": "Publishing runs from a configuration this repository commits, onto an apex domain",
+    "date": "2026-08-29",
+    "url": "https://github.com/pedrosousa13/playdeck/blob/main/docs/adr/0006-publishing-is-a-committed-configuration-on-an-apex-domain.md"
+  },
+  {
+    "id": "pedrosousa13/lnpm#0009",
+    "repo": "pedrosousa13/lnpm",
+    "number": 9,
+    "title": "4.0.0 invalidates pre-4.0.0 state rather than rewriting it",
+    "date": "2026-09-02",
+    "url": "https://github.com/pedrosousa13/lnpm/blob/main/docs/adr/0009-4-0-0-invalidates-pre-4-0-0-state-rather-than-rewriting-it.md"
+  },
+  {
+    "id": "pedrosousa13/playdeck#0007",
+    "repo": "pedrosousa13/playdeck",
+    "number": 7,
+    "title": "The deployed artifact is the site alone",
+    "date": "2026-09-02",
+    "url": "https://github.com/pedrosousa13/playdeck/blob/main/docs/adr/0007-the-deployed-artifact-is-the-site-alone.md"
+  },
+  {
+    "id": "pedrosousa13/JSON-Bonsai#0001",
+    "repo": "pedrosousa13/JSON-Bonsai",
+    "number": 1,
+    "title": "Vendor jmespath.js 0.16.0 instead of depending on it",
+    "date": "2026-09-07",
+    "url": "https://github.com/pedrosousa13/JSON-Bonsai/blob/main/docs/adr/0001-vendor-jmespath.md"
+  },
+  {
+    "id": "pedrosousa13/playdeck#0008",
+    "repo": "pedrosousa13/playdeck",
+    "number": 8,
+    "title": "The token table's canonical copy lives in the package README, not Theme.mdx",
+    "date": "2026-09-16",
+    "url": "https://github.com/pedrosousa13/playdeck/blob/main/docs/adr/0008-the-token-table-lives-in-the-readme.md"
+  },
+  {
+    "id": "pedrosousa13/playdeck#0009",
+    "repo": "pedrosousa13/playdeck",
+    "number": 9,
+    "title": "`currentTime` stays a `usePlayerState` read; it does not become a published CSS custom property",
+    "date": "2026-10-03",
+    "url": "https://github.com/pedrosousa13/playdeck/blob/main/docs/adr/0009-currenttime-stays-in-react-state.md"
+  },
+  {
+    "id": "pedrosousa13/pagedeck#0001",
+    "repo": "pedrosousa13/pagedeck",
+    "number": 1,
+    "title": "Routing without a router package",
+    "date": "2026-10-07",
+    "url": "https://github.com/pedrosousa13/pagedeck/blob/main/docs/adr/0001-routing-without-a-router-package.md"
+  },
+  {
+    "id": "pedrosousa13/pagedeck#0002",
+    "repo": "pedrosousa13/pagedeck",
+    "number": 2,
+    "title": "No sourcemaps in production output",
+    "date": "2026-10-07",
+    "url": "https://github.com/pedrosousa13/pagedeck/blob/main/docs/adr/0002-no-production-sourcemaps.md"
+  },
+  {
+    "id": "pedrosousa13/pagedeck#0003",
+    "repo": "pedrosousa13/pagedeck",
+    "number": 3,
+    "title": "One canonical spelling for a path, minted once",
+    "date": "2026-10-07",
+    "url": "https://github.com/pedrosousa13/pagedeck/blob/main/docs/adr/0003-one-canonical-path-spelling.md"
+  },
+  {
+    "id": "pedrosousa13/pagedeck#0004",
+    "repo": "pedrosousa13/pagedeck",
+    "number": 4,
+    "title": "The entry-id contract holds on write",
+    "date": "2026-10-07",
+    "url": "https://github.com/pedrosousa13/pagedeck/blob/main/docs/adr/0004-the-entry-id-contract-holds-on-write.md"
+  },
+  {
+    "id": "pedrosousa13/pagedeck#0005",
+    "repo": "pedrosousa13/pagedeck",
+    "number": 5,
+    "title": "A container re-rendering slotted content is not detected, and that is accepted",
+    "date": "2026-10-07",
+    "url": "https://github.com/pedrosousa13/pagedeck/blob/main/docs/adr/0005-slot-re-render-is-not-detectable.md"
+  },
+  {
+    "id": "pedrosousa13/pagedeck#0006",
+    "repo": "pedrosousa13/pagedeck",
+    "number": 6,
+    "title": "Slot ids are not authenticated, and the content boundary is the defence",
+    "date": "2026-10-07",
+    "url": "https://github.com/pedrosousa13/pagedeck/blob/main/docs/adr/0006-slot-ids-are-not-authenticated.md"
+  },
+  {
+    "id": "pedrosousa13/pagedeck#0007",
+    "repo": "pedrosousa13/pagedeck",
+    "number": 7,
+    "title": "Islands are built in one module graph, and the singleton guarantee is per invocation",
+    "date": "2026-10-07",
+    "url": "https://github.com/pedrosousa13/pagedeck/blob/main/docs/adr/0007-islands-are-built-in-one-module-graph.md"
+  },
+  {
+    "id": "pedrosousa13/pagedeck#0008",
+    "repo": "pedrosousa13/pagedeck",
+    "number": 8,
+    "title": "The manifest version moves only when a document can be misread",
+    "date": "2026-10-07",
+    "url": "https://github.com/pedrosousa13/pagedeck/blob/main/docs/adr/0008-when-the-manifest-version-moves.md"
+  },
+  {
+    "id": "pedrosousa13/pagedeck#0009",
+    "repo": "pedrosousa13/pagedeck",
+    "number": 9,
+    "title": "One package per edge adapter, on a base that names no host",
+    "date": "2026-10-07",
+    "url": "https://github.com/pedrosousa13/pagedeck/blob/main/docs/adr/0009-one-package-per-edge-adapter.md"
+  },
+  {
+    "id": "pedrosousa13/deck-cool#0001",
+    "repo": "pedrosousa13/deck-cool",
+    "number": 1,
+    "title": "Docs arrive as an npm package",
+    "date": "2026-10-09",
+    "url": "https://github.com/pedrosousa13/deck-cool/blob/main/docs/adr/0001-docs-arrive-as-an-npm-package.md"
+  },
+  {
+    "id": "pedrosousa13/deck-cool#0002",
+    "repo": "pedrosousa13/deck-cool",
+    "number": 2,
+    "title": "A deck lives in this repo, under decks/<deck>/",
+    "date": "2026-10-12",
+    "url": "https://github.com/pedrosousa13/deck-cool/blob/main/docs/adr/0002-a-deck-lives-in-this-repo.md"
+  },
+  {
+    "id": "pedrosousa13/pagedeck#0010",
+    "repo": "pedrosousa13/pagedeck",
+    "number": 10,
+    "title": "Request-time code lives beside the site, behind a path prefix",
+    "date": "2026-10-14",
+    "url": "https://github.com/pedrosousa13/pagedeck/blob/main/docs/adr/0010-request-time-code-lives-beside-the-site.md"
+  },
+  {
+    "id": "pedrosousa13/pagedeck#0011",
+    "repo": "pedrosousa13/pagedeck",
+    "number": 11,
+    "title": "A prop slot is identified by its island marker and a prop path",
+    "date": "2026-11-02",
+    "url": "https://github.com/pedrosousa13/pagedeck/blob/main/docs/adr/0011-prop-slots-are-identified-by-prop-path.md"
+  }
+]

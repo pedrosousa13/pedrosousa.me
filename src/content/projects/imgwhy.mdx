@@ -1,0 +1,21 @@
+---
+name: imgwhy
+kind: CLI + extension
+status: released
+summary: Why did the browser download that image?
+color: "#C9D6C3"
+site: { label: GitHub, url: "https://github.com/pedrosousa13/imgwhy" }
+cover:
+  type: type-card
+  label: "sizes: (max-width: 840px) 50vw, 464px"
+  rows:
+    - [iPhone SE · DPR 2, 480w]
+    - [iPhone 15 Pro · DPR 3, 720w]
+    - [Pixel 8 · DPR 2.625, 720w]
+    - [iPad · DPR 2, 856w]
+  foot: [web.dev, image 4 of 10]
+---
+
+DevTools shows an image's intrinsic size next to its rendered size. Lighthouse tells you how many kilobytes you wasted. Neither tells you why the browser picked that file.
+
+imgwhy runs the browser's own selection algorithm against the page's real `srcset`, `sizes` and device pixel ratio, and shows the arithmetic step by step. The command line also measures, driving a real browser with the cache off and recording what arrived.

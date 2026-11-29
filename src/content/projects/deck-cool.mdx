@@ -1,0 +1,78 @@
+---
+name: deck.cool
+kind: React packages
+status: released
+summary: Unstyled React packages built on the browser's own scroll snap, dialog and video.
+color: "#E7745B"
+featured: 1
+site: { label: deck.cool, url: "https://deck.cool" }
+links:
+  - { label: GitHub, url: "https://github.com/pedrosousa13/deck-cool" }
+repos:
+  - pedrosousa13/deck-cool
+  - pedrosousa13/playdeck
+  - pedrosousa13/pagedeck
+cover:
+  type: screenshot
+  image: ../../assets/images/deck-cool/deck-cool.png
+  alt: "The deck.cool home page: Built on native elements."
+  frame: browser
+  address: deck.cool
+gallery:
+  - {
+      type: screenshot,
+      image: ../../assets/images/deck-cool/carousel.png,
+      alt: The carouseldeck site,
+      frame: browser,
+      address: carousel.deck.cool,
+    }
+  - {
+      type: screenshot,
+      image: ../../assets/images/deck-cool/play.png,
+      alt: The playdeck site,
+      frame: browser,
+      address: play.deck.cool,
+    }
+  - {
+      type: screenshot,
+      image: ../../assets/images/deck-cool/drawer.png,
+      alt: The drawerdeck site,
+      frame: browser,
+      address: drawer.deck.cool,
+    }
+  - {
+      type: screenshot,
+      image: ../../assets/images/deck-cool/page.png,
+      alt: The pagedeck site,
+      frame: browser,
+      address: page.deck.cool,
+    }
+packages:
+  - {
+      name: carouseldeck,
+      summary: A carousel that lets the browser do the scrolling.,
+      url: "https://carousel.deck.cool",
+    }
+  - {
+      name: playdeck,
+      summary: A video player you compose,
+      not one you configure.,
+      url: "https://play.deck.cool",
+    }
+  - {
+      name: drawerdeck,
+      summary: A drawer that lets the browser do the dragging.,
+      url: "https://drawer.deck.cool",
+    }
+  - {
+      name: pagedeck,
+      summary: Static sites for React,
+      with JavaScript only where a page needs it.,
+      url: "https://page.deck.cool",
+    }
+post: deck-cool
+---
+
+deck.cool is a family of small, unstyled React packages that work with the browser instead of around it. The carousel scrolls with native scroll snap. The drawer drags with native scrolling and opens as a real `<dialog>`. The player wraps `<video>` and each provider's own SDK, and leaves out any control the provider can't honour.
+
+Pagedeck builds every deck.cool site. It follows the same rule at page scale: plain HTML first, and JavaScript only on the pages that need it.

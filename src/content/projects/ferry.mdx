@@ -1,0 +1,40 @@
+---
+name: Ferry
+kind: Browser extension
+status: released
+summary: URL redirects that never see your URLs.
+color: "#CFE1EF"
+site:
+  {
+    label: Chrome Web Store,
+    url: "https://chromewebstore.google.com/detail/ferry/mnlbkdldfkcafbokmipkeegheaaldmgd",
+  }
+links:
+  - {
+      label: Firefox Add-ons,
+      url: "https://addons.mozilla.org/en-US/firefox/addon/ferry-private-url-redirector/",
+    }
+  - { label: GitHub, url: "https://github.com/pedrosousa13/ferry" }
+cover:
+  type: scene
+  image: ../../assets/projects/ferry/scene.png
+  alt: "Ferry's rules page: Twitter to Nitter, Reddit to old.reddit"
+gallery:
+  - {
+      type: screenshot,
+      image: ../../assets/images/ferry/rules.png,
+      alt: Ferry's rules in light mode,
+      frame: browser,
+    }
+  - {
+      type: screenshot,
+      image: ../../assets/images/ferry/popup.png,
+      alt: "Ferry's popup",
+      frame: browser,
+    }
+post: ferry-url-redirector
+---
+
+A URL redirector for Chrome and Firefox. Rules run through the browser's own declarativeNetRequest engine, so no JavaScript sits in the request path and the extension never observes the URLs you visit.
+
+There is no telemetry and no network call. You write a rule, test it against an example URL, and switch it on.

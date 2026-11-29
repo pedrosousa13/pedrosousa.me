@@ -1,0 +1,56 @@
+---
+name: JSON Bonsai
+kind: Browser extension
+status: released
+summary: Prune, query and shape giant JSON. Smooth on 100k+ nodes.
+color: "#A5B697"
+featured: 2
+site:
+  {
+    label: Chrome Web Store,
+    url: "https://chromewebstore.google.com/detail/json-bonsai/dpcomlfdaamelgcgnalkfomdfpmioeml",
+  }
+links:
+  - {
+      label: Firefox Add-ons,
+      url: "https://addons.mozilla.org/en-US/firefox/addon/json-bonsai/",
+    }
+  - { label: GitHub, url: "https://github.com/pedrosousa13/JSON-Bonsai" }
+repos:
+  - pedrosousa13/JSON-Bonsai
+cover:
+  type: type-card
+  label: JMESPath, scoped to data[]
+  code: |-
+    [?postId == `1`]
+      .{name: name,
+        email: email}
+  foot: [16 nodes, 2 levels deep]
+gallery:
+  - {
+      type: screenshot,
+      image: ../../assets/images/json-bonsai/query.png,
+      alt: A JMESPath query result in the tree view,
+      frame: browser,
+      address: api.example/comments.json,
+    }
+  - {
+      type: screenshot,
+      image: ../../assets/images/json-bonsai/schema.png,
+      alt: The schema inferred from a payload,
+      frame: browser,
+      address: schema view,
+    }
+  - {
+      type: screenshot,
+      image: ../../assets/images/json-bonsai/search.png,
+      alt: Search with match navigation,
+      frame: browser,
+      address: search,
+    }
+post: json-bonsai-large-payloads
+---
+
+A JSON viewer for payloads that outgrew the browser's own. It has five views: Tree, Table, Formatted, Raw, and a JSON Schema inferred from the data. Rows are virtualized, so a 100k-node document scrolls as smoothly as a small one.
+
+Queries use JMESPath. You can start one from any node, and autocomplete reads the keys at that point in the tree. Big numbers stay exact instead of being rounded to floats.
