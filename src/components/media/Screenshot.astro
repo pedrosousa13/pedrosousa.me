@@ -22,16 +22,14 @@ const viewport =
 
 <div class="stage">
   <figure class:list={["frame", media.frame]} style={{ "--vp": viewport }}>
-    {
-      media.frame !== "phone" && (
-        <div class="chrome" aria-hidden="true">
-          <i />
-          <i />
-          <i />
-          {media.address && <span>{media.address}</span>}
-        </div>
-      )
-    }
+    {media.frame !== "phone" && (
+      <div class="chrome" aria-hidden="true">
+        <i />
+        <i />
+        <i />
+        {media.address && <span>{media.address}</span>}
+      </div>
+    )}
     <div class="vp">
       <Image
         src={media.image}

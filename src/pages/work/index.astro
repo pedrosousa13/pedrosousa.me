@@ -6,9 +6,14 @@ import { getProjects } from "@lib/content";
 const projects = await getProjects();
 ---
 
-<Base title="Work" description="Every Project Pedro Sousa builds and looks after.">
+<Base
+  title="Work"
+  description="Every Project Pedro Sousa builds and looks after."
+>
   <section class="wrap p-head">
-    <a class="back" href="/">← Home</a>
+    <a class="back" href="/">
+      ← Home
+    </a>
     <div class="grid">
       <h1>Work</h1>
       <div class="meta">
@@ -18,15 +23,13 @@ const projects = await getProjects();
   </section>
   <section class="wrap">
     <div class="cards">
-      {
-        projects.map((project, i) => (
-          <ProjectCard
-            project={project}
-            eager={i < 3}
-            sizes="(max-width: 520px) 100vw, (max-width: 860px) 50vw, 400px"
-          />
-        ))
-      }
+      {projects.map((project, i) => (
+        <ProjectCard
+          project={project}
+          eager={i < 3}
+          sizes="(max-width: 520px) 100vw, (max-width: 860px) 50vw, 400px"
+        />
+      ))}
     </div>
   </section>
 </Base>

@@ -5,18 +5,23 @@ import Base from "@layouts/Base.astro";
 <Base title="Search" description="Search Posts and Projects.">
   <link slot="head" rel="stylesheet" href="/pagefind/pagefind-ui.css" />
   <section class="wrap p-head">
-    <a class="back" href="/">← Home</a>
+    <a class="back" href="/">
+      ← Home
+    </a>
     <div class="grid">
       <h1>Search</h1>
-      <div class="meta"><span class="lbl">Posts and Projects</span></div>
+      <div class="meta">
+        <span class="lbl">Posts and Projects</span>
+      </div>
     </div>
   </section>
   <section class="wrap">
     <div id="search" class="search"></div>
     <noscript>
       <p class="nojs">
-        Search needs JavaScript. Every Post is listed on <a href="/blog">the blog</a>, and every
-        Project on <a href="/work">the work page</a>.
+        Search needs JavaScript. Every Post is listed on{" "}
+        <a href="/blog">the blog</a>, and every Project on{" "}
+        <a href="/work">the work page</a>.
       </p>
     </noscript>
   </section>

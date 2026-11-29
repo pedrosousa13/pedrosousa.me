@@ -28,48 +28,52 @@ const tilesFor = (project: Project) => {
 const perProject = projects.map(tilesFor).filter(t => t.length);
 // Deal round-robin so neighbouring tiles come from different Projects.
 const rounds = Math.max(...perProject.map(t => t.length));
-const dealt = Array.from({ length: rounds }, (_, r) => perProject.map(t => t[r]))
+const dealt = Array.from({ length: rounds }, (_, r) =>
+  perProject.map(t => t[r])
+)
   .flat()
   .filter(tile => tile !== undefined);
 // Each column takes a run of tiles, starting further along the deal than its
 // neighbour, so columns differ and every tile appears.
 const columns = Array.from({ length: COLUMNS }, (_, c) =>
-  Array.from({ length: PER_COLUMN }, (_, j) => dealt[(c * 5 + j) % dealt.length])
+  Array.from(
+    { length: PER_COLUMN },
+    (_, j) => dealt[(c * 5 + j) % dealt.length]
+  )
 );
 ---
 
 <section class="opener" aria-labelledby="opener-title">
   <div class="wall" aria-hidden="true">
-    {
-      columns.map((column, c) => (
-        <div class:list={["col", c % 2 ? "down" : "up"]}>
-          {[0, 1].map(copy =>
-            column.map(({ media, project }, j) => (
-              <div class="tile">
-                <Media
-                  media={media}
-                  color={project.data.color}
-                  ink={project.data.ink}
-                  sizes="(max-width: 700px) 60vw, 25vw"
-                  eager={copy === 0 && j < 3}
-                  decorative
-                />
-                <span class="cap">
-                  {project.data.name}
-                  {project.data.status === "coming-soon" && <i>coming soon</i>}
-                </span>
-              </div>
-            ))
-          )}
-        </div>
-      ))
-    }
+    {columns.map((column, c) => (
+      <div class:list={["col", c % 2 ? "down" : "up"]}>
+        {[0, 1].map(copy =>
+          column.map(({ media, project }, j) => (
+            <div class="tile">
+              <Media
+                media={media}
+                color={project.data.color}
+                ink={project.data.ink}
+                sizes="(max-width: 700px) 60vw, 25vw"
+                eager={copy === 0 && j < 3}
+                decorative
+              />
+              <span class="cap">
+                {project.data.name}
+                {project.data.status === "coming-soon" && <i>coming soon</i>}
+              </span>
+            </div>
+          ))
+        )}
+      </div>
+    ))}
   </div>
   <div class="veil" aria-hidden="true"></div>
   <div class="mid">
     <h1 id="opener-title">Pedro Sousa</h1>
     <p class="line">
-      Staff engineer in Luzern. Everything behind me is real and shipped, or about to.
+      Staff engineer in Luzern. Everything behind me is real and shipped, or
+      about to.
     </p>
     <p class="btns">
       <a href="#work">See the work</a>
@@ -98,7 +102,8 @@ const columns = Array.from({ length: COLUMNS }, (_, c) =>
     display: grid;
     grid-template-columns: repeat(6, minmax(0, 1fr));
     gap: 22px;
-    transform: perspective(1400px) rotateX(38deg) rotateZ(-12deg) translateY(-6%);
+    transform: perspective(1400px) rotateX(38deg) rotateZ(-12deg)
+      translateY(-6%);
   }
 
   .col {

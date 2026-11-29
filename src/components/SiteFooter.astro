@@ -3,18 +3,21 @@ import { SOCIALS } from "@config";
 ---
 
 <footer class="wrap">
-  <p class="love">Made in <b>Switzerland</b> with <i aria-hidden="true">♥</i><span class="sr-only">love</span></p>
+  <p class="love">
+    Made in <b>Switzerland</b> with <i aria-hidden="true">♥</i>
+    <span class="sr-only">love</span>
+  </p>
   <ul>
-    {
-      SOCIALS.filter(s => s.active).map(s => (
-        <li>
-          <a href={s.href} rel="me">
-            {s.name}
-          </a>
-        </li>
-      ))
-    }
-    <li><a href="/rss.xml">RSS</a></li>
+    {SOCIALS.filter(s => s.active).map(s => (
+      <li>
+        <a href={s.href} rel="me">
+          {s.name}
+        </a>
+      </li>
+    ))}
+    <li>
+      <a href="/rss.xml">RSS</a>
+    </li>
   </ul>
 </footer>
 

@@ -17,36 +17,36 @@ const fmt = (v: number) => v.toLocaleString("en", { maximumFractionDigits: 1 });
 <div class="tc">
   {label ? <span class="label">{label}</span> : <span />}
   {code && <pre class="code">{code}</pre>}
-  {
-    rows && (
-      <div class="rows">
-        {rows.map(([left, right]) => (
-          <div>
-            <span>{left}</span>
-            <span>{right}</span>
-          </div>
-        ))}
-      </div>
-    )
-  }
-  {
-    metric && (
-      <div class="metric">
-        <div class="huge">{metric}</div>
-        {bars && (
-          <div class="bars">
-            {bars.map((b, i) => (
-              <div class:list={{ dim: i > 0 }}>
-                {b.label} · {fmt(b.value)} {b.unit}
-                <span style={{ width: `${(b.value / barMax) * 100}%` }} />
-              </div>
-            ))}
-          </div>
-        )}
-      </div>
-    )
-  }
-  <div class="foot">{foot.map(f => <span>{f}</span>)}</div>
+  {rows && (
+    <div class="rows">
+      {rows.map(([left, right]) => (
+        <div>
+          <span>{left}</span>
+          <span>{right}</span>
+        </div>
+      ))}
+    </div>
+  )}
+  {metric && (
+    <div class="metric">
+      <div class="huge">{metric}</div>
+      {bars && (
+        <div class="bars">
+          {bars.map((b, i) => (
+            <div class:list={{ dim: i > 0 }}>
+              {b.label} · {fmt(b.value)} {b.unit}
+              <span style={{ width: `${(b.value / barMax) * 100}%` }} />
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  )}
+  <div class="foot">
+    {foot.map(f => (
+      <span>{f}</span>
+    ))}
+  </div>
 </div>
 
 <style>

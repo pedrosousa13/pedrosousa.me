@@ -14,22 +14,23 @@ const LINKS = [
 ];
 
 const path = Astro.url.pathname.replace(/\/$/, "") || "/";
-const isCurrent = (href: string) => path === href || path.startsWith(`${href}/`);
+const isCurrent = (href: string) =>
+  path === href || path.startsWith(`${href}/`);
 ---
 
 <header class:list={["site", { overlay }]}>
   <nav class="wrap" aria-label="Main">
-    <a class="me" href="/" aria-current={path === "/" ? "page" : undefined}>Pedro Sousa</a>
+    <a class="me" href="/" aria-current={path === "/" ? "page" : undefined}>
+      Pedro Sousa
+    </a>
     <ul>
-      {
-        LINKS.map(({ href, label }) => (
-          <li>
-            <a href={href} aria-current={isCurrent(href) ? "page" : undefined}>
-              {label}
-            </a>
-          </li>
-        ))
-      }
+      {LINKS.map(({ href, label }) => (
+        <li>
+          <a href={href} aria-current={isCurrent(href) ? "page" : undefined}>
+            {label}
+          </a>
+        </li>
+      ))}
     </ul>
   </nav>
 </header>

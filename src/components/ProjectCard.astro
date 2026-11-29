@@ -25,8 +25,12 @@ const { name, kind, status, summary, cover, color, ink } = project.data;
     class="card-media"
   />
   <div class="t">
-    <h3 style={{ viewTransitionName: vtName("project-title", project.id) }}>{name}</h3>
-    <span class="k">{status === "coming-soon" ? <span class="soon">Coming soon</span> : kind}</span>
+    <h3 style={{ viewTransitionName: vtName("project-title", project.id) }}>
+      {name}
+    </h3>
+    <span class="k">
+      {status === "coming-soon" ? <span class="soon">Coming soon</span> : kind}
+    </span>
   </div>
   <p>{summary}</p>
 </a>

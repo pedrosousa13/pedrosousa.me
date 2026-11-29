@@ -6,14 +6,21 @@ import { getPublishedPosts } from "@lib/content";
 const posts = await getPublishedPosts();
 ---
 
-<Base title="Blog" description="Posts by Pedro Sousa on the software he builds.">
+<Base
+  title="Blog"
+  description="Posts by Pedro Sousa on the software he builds."
+>
   <section class="wrap p-head">
-    <a class="back" href="/">← Home</a>
+    <a class="back" href="/">
+      ← Home
+    </a>
     <div class="grid">
       <h1>Blog</h1>
       <div class="meta">
         <span class="lbl">{posts.length} Posts</span>
-        <a class="lbl" href="/rss.xml">RSS feed</a>
+        <a class="lbl" href="/rss.xml">
+          RSS feed
+        </a>
       </div>
     </div>
   </section>

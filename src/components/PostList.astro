@@ -11,28 +11,32 @@ const { posts, showSeries = false } = Astro.props;
 ---
 
 <ul class:list={["index posts", { series: showSeries }]}>
-  {
-    posts.map(post => {
-      const series = showSeries ? seriesOf(post.id) : undefined;
-      return (
-        <li>
-          <a href={postUrl(post.id)}>
-            <span class="k start">
-              <time datetime={post.data.pubDatetime.toISOString()}>{formatDate(post.data.pubDatetime)}</time>
+  {posts.map(post => {
+    const series = showSeries ? seriesOf(post.id) : undefined;
+    return (
+      <li>
+        <a href={postUrl(post.id)}>
+          <span class="k start">
+            <time datetime={post.data.pubDatetime.toISOString()}>
+              {formatDate(post.data.pubDatetime)}
+            </time>
+          </span>
+          <span
+            class="n"
+            style={{ viewTransitionName: vtName("post-title", post.id) }}
+          >
+            {post.data.title}
+          </span>
+          {showSeries && (
+            <span class="k">
+              {series &&
+                `${series.name} · part ${series.part} of ${series.total}`}
             </span>
-            <span class="n" style={{ viewTransitionName: vtName("post-title", post.id) }}>
-              {post.data.title}
-            </span>
-            {showSeries && (
-              <span class="k">
-                {series && `${series.name} · part ${series.part} of ${series.total}`}
-              </span>
-            )}
-          </a>
-        </li>
-      );
-    })
-  }
+          )}
+        </a>
+      </li>
+    );
+  })}
 </ul>
 
 <style>

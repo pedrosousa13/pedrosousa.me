@@ -8,26 +8,23 @@ import { LOOP } from "../../data/loop";
     <span class="lbl">One ticket, start to merge</span>
   </div>
   <ol class="steps">
-    {
-      LOOP.map((step, i) => (
-        <li>
-          <span class="lbl">
-            {String(i + 1).padStart(2, "0")} · {step.name}
-          </span>
-          <p>{step.text}</p>
-          <code>
-            {step.log.map(({ line, tone }) => (
-              <span class={tone}>› {line}</span>
-            ))}
-          </code>
-        </li>
-      ))
-    }
+    {LOOP.map((step, i) => (
+      <li>
+        <span class="lbl">
+          {String(i + 1).padStart(2, "0")} · {step.name}
+        </span>
+        <p>{step.text}</p>
+        <code>
+          {step.log.map(({ line, tone }) => (
+            <span class={tone}>› {line}</span>
+          ))}
+        </code>
+      </li>
+    ))}
   </ol>
   <p class="more">
-    This is Factory, the loop behind every Project here. <a href="/about#how-i-work"
-      >See one ticket go through it →</a
-    >
+    This is Factory, the loop behind every Project here.{" "}
+    <a href="/about#how-i-work">See one ticket go through it →</a>
   </p>
 </section>
 

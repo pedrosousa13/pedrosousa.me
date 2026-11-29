@@ -23,15 +23,21 @@ interface Props {
 }
 
 const { post } = Astro.props;
-const { title, description, pubDatetime, modDatetime, ogImage, canonicalURL } = post.data;
+const { title, description, pubDatetime, modDatetime, ogImage, canonicalURL } =
+  post.data;
 const { Content, remarkPluginFrontmatter } = await render(post);
 const readingTime: string | undefined = remarkPluginFrontmatter.readingTime;
 
 const published = new Set((await getPublishedPosts()).map(p => p.id));
 const series = seriesOf(post.id);
-const next = series?.parts.find(p => p.part === series.part + 1 && published.has(p.slug));
+const next = series?.parts.find(
+  p => p.part === series.part + 1 && published.has(p.slug)
+);
 
-const og = typeof ogImage === "string" ? ogImage : (ogImage?.src ?? `${postUrl(post.id)}index.png`);
+const og =
+  typeof ogImage === "string"
+    ? ogImage
+    : (ogImage?.src ?? `${postUrl(post.id)}index.png`);
 ---
 
 <Base
@@ -44,40 +50,49 @@ const og = typeof ogImage === "string" ? ogImage : (ogImage?.src ?? `${postUrl(p
 >
   <article>
     <header class="wrap p-head post-head">
-      <a class="back" href="/blog">← Blog</a>
+      <a class="back" href="/blog">
+        ← Blog
+      </a>
       <div class="grid">
-        <h1 style={{ viewTransitionName: vtName("post-title", post.id) }}>{title}</h1>
+        <h1 style={{ viewTransitionName: vtName("post-title", post.id) }}>
+          {title}
+        </h1>
       </div>
       <p class="lbl meta-line">
-        <time datetime={pubDatetime.toISOString()}>{formatDate(pubDatetime)}</time>
+        <time datetime={pubDatetime.toISOString()}>
+          {formatDate(pubDatetime)}
+        </time>
         {readingTime && <> · {readingTime}</>}
-        {series && <> · {series.name} series, part {series.part} of {series.total}</>}
+        {series && (
+          <>
+            {" "}
+            · {series.name} series, part {series.part} of {series.total}
+          </>
+        )}
       </p>
     </header>
 
-    {
-      series && (
-        <aside class="wrap" aria-label={`${series.name} series`}>
-          <ol class="rail">
-            {series.parts.map(part => {
-              const current = part.slug === post.id;
-              return (
-                <li class:list={{ current }}>
-                  <span class="i">{String(part.part).padStart(2, "0")}</span>
-                  {current ? (
-                    <span aria-current="page">{part.title}</span>
-                  ) : published.has(part.slug) ? (
-                    <a href={postUrl(part.slug)}>{part.title}</a>
-                  ) : (
-                    <span class="later">{part.title}</span>
-                  )}
-                </li>
-              );
-            })}
-          </ol>
-        </aside>
-      )
-    }
+    {series && (
+      <aside class="wrap" aria-label={`${series.name} series`}>
+        <ol class="rail">
+          {series.parts.map(part => {
+            const current = part.slug === post.id;
+            return (
+              <li class:list={{ current }}>
+                <span class="i">{String(part.part).padStart(2, "0")}</span>
+                {current ? (
+                  <span aria-current="page">{part.title}</span>
+                ) : published.has(part.slug) ? (
+                  <a href={postUrl(part.slug)}>{part.title}</a>
+                ) : (
+                  <span class="later">{part.title}</span>
+                )}
+              </li>
+            );
+          })}
+        </ol>
+      </aside>
+    )}
 
     <div class="wrap grid">
       <div class="prose" data-pagefind-body>
@@ -85,24 +100,22 @@ const og = typeof ogImage === "string" ? ogImage : (ogImage?.src ?? `${postUrl(p
       </div>
     </div>
 
-    {
-      next && series && (
-        <nav class="wrap next" aria-label={`Next in the ${series.name} series`}>
-          <span class="lbl">Next in series</span>
-          <a href={postUrl(next.slug)}>
-            {String(next.part).padStart(2, "0")} · {next.title}
-          </a>
-        </nav>
-      )
-    }
+    {next && series && (
+      <nav class="wrap next" aria-label={`Next in the ${series.name} series`}>
+        <span class="lbl">Next in series</span>
+        <a href={postUrl(next.slug)}>
+          {String(next.part).padStart(2, "0")} · {next.title}
+        </a>
+      </nav>
+    )}
   </article>
 
   <section class="wrap comments" aria-label="Comments">
-    <div class="sec-h"><h2>Comments</h2></div>
-    {
-      /* The old blog mapped threads by pathname (posts/<slug>/). A fixed term
-         keeps those threads attached now that Posts live under /blog. */
-    }
+    <div class="sec-h">
+      <h2>Comments</h2>
+    </div>
+    {/* The old blog mapped threads by pathname (posts/<slug>/). A fixed term
+         keeps those threads attached now that Posts live under /blog. */}
     <script
       is:inline
       src="https://giscus.app/client.js"
@@ -120,7 +133,8 @@ const og = typeof ogImage === "string" ? ogImage : (ogImage?.src ?? `${postUrl(p
       data-lang="en"
       data-loading="lazy"
       crossorigin="anonymous"
-      async></script>
+      async
+    ></script>
   </section>
 </Base>
 
