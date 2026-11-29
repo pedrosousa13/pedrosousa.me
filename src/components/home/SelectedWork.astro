@@ -1,0 +1,354 @@
+---
+// The six Featured Projects. Without JavaScript, or with reduced motion, it
+// is a vertical list of coloured cards. With motion allowed, the script pins
+// it and scrolls the cards sideways while the ground takes each Project's
+// colour.
+import Media from "@components/media/Media.astro";
+import { projectUrl, type Project } from "@lib/content";
+import { vtName } from "@lib/vt";
+
+export interface Props {
+  projects: Project[];
+}
+
+const { projects } = Astro.props;
+const INK = { dark: "#111214", light: "#f2f6f5" } as const;
+const pad = (n: number) => String(n).padStart(2, "0");
+---
+
+<section class="gal" id="work" aria-labelledby="gal-title" data-gallery>
+  <div class="pin">
+    <div class="gal-h wrap">
+      <h2 id="gal-title">Selected work</h2>
+      <span class="count" aria-hidden="true"><span data-count>01</span> / {pad(projects.length)}</span>
+    </div>
+    <ol class="track" data-track>
+      {
+        projects.map(project => {
+          const { name, kind, status, summary, cover, color, ink } = project.data;
+          return (
+            <li class="slide" data-bg={color} data-fg={INK[ink]} style={{ "--bg": color, "--fg": INK[ink] }}>
+              <a class="card" href={projectUrl(project.id)}>
+                <Media
+                  media={cover}
+                  color={color}
+                  ink={ink}
+                  sizes="(max-width: 820px) 88vw, 760px"
+                  decorative
+                  vt={vtName("project-media", project.id)}
+                  class="pic"
+                />
+                <span class="cap">
+                  <span class="name" style={{ viewTransitionName: vtName("project-title", project.id) }}>
+                    {name}
+                  </span>
+                  <span class="k">
+                    {kind}
+                    {status === "coming-soon" && <span class="pill">Coming soon</span>}
+                  </span>
+                  <span class="d">{summary}</span>
+                </span>
+              </a>
+            </li>
+          );
+        })
+      }
+    </ol>
+    <div class="bar" aria-hidden="true"><i data-bar></i></div>
+  </div>
+</section>
+
+<script>
+  const gal = document.querySelector<HTMLElement>("[data-gallery]")!;
+  const pin = gal.querySelector<HTMLElement>(".pin")!;
+  const track = gal.querySelector<HTMLElement>("[data-track]")!;
+  const bar = gal.querySelector<HTMLElement>("[data-bar]")!;
+  const count = gal.querySelector<HTMLElement>("[data-count]")!;
+  const slides = [...track.children] as HTMLElement[];
+  const still = matchMedia("(prefers-reduced-motion: reduce)");
+
+  let distance = 0;
+  let current = -1;
+  let frame = 0;
+
+  const show = (i: number) => {
+    if (i === current) return;
+    current = i;
+    pin.style.setProperty("--bg", slides[i].dataset.bg!);
+    pin.style.setProperty("--fg", slides[i].dataset.fg!);
+    count.textContent = String(i + 1).padStart(2, "0");
+  };
+
+  const update = () => {
+    frame = 0;
+    const p = Math.min(1, Math.max(0, -gal.getBoundingClientRect().top / distance || 0));
+    track.style.transform = `translate3d(${-p * distance}px, 0, 0)`;
+    bar.style.transform = `scaleX(${p})`;
+    show(Math.round(p * (slides.length - 1)));
+  };
+
+  const onScroll = () => {
+    if (!frame) frame = requestAnimationFrame(update);
+  };
+
+  const measure = () => {
+    distance = Math.max(0, track.scrollWidth - innerWidth);
+    gal.style.height = `${distance + innerHeight}px`;
+    update();
+  };
+
+  const setup = () => {
+    if (still.matches) {
+      gal.classList.remove("is-pinned");
+      gal.style.height = "";
+      track.style.transform = "";
+      removeEventListener("scroll", onScroll);
+      removeEventListener("resize", measure);
+      return;
+    }
+    gal.classList.add("is-pinned");
+    current = -1;
+    measure();
+    addEventListener("scroll", onScroll, { passive: true });
+    addEventListener("resize", measure);
+  };
+
+  still.addEventListener("change", setup);
+  setup();
+</script>
+
+<style>
+  /* Still state: a vertical list of coloured cards. */
+  .gal {
+    position: relative;
+    padding-top: 72px;
+  }
+
+  .gal-h {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    padding-bottom: 24px;
+  }
+
+  h2 {
+    margin: 0;
+    font: 800 clamp(30px, 4vw, 56px) / 1 var(--sans);
+    letter-spacing: -0.045em;
+  }
+
+  .count {
+    display: none;
+    font: 500 12px/1 var(--mono);
+    letter-spacing: 0.08em;
+  }
+
+  .is-pinned .count {
+    display: inline;
+  }
+
+  .track {
+    display: grid;
+    gap: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .slide {
+    background: var(--bg);
+    color: var(--fg);
+    padding-block: 48px;
+  }
+
+  .card {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gap);
+    row-gap: 20px;
+    align-items: end;
+    width: 100%;
+    max-width: calc(var(--max) + 2 * var(--gutter));
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .card :global(.pic) {
+    grid-column: 1 / 8;
+    aspect-ratio: 3 / 2;
+    border-radius: 6px;
+    box-shadow: 0 40px 80px -40px rgba(0, 0, 0, 0.45);
+  }
+
+  .card :global(.pic > *) {
+    transition: transform 0.8s var(--ease);
+  }
+
+  .card:hover :global(.pic > *) {
+    transform: scale(1.03);
+  }
+
+  .cap {
+    grid-column: 8 / 13;
+    display: grid;
+    gap: 10px;
+    align-content: end;
+  }
+
+  .name {
+    font: 800 clamp(34px, 4.4vw, 64px) / 0.95 var(--sans);
+    letter-spacing: -0.05em;
+    width: fit-content;
+  }
+
+  .card:hover .name {
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 6px;
+  }
+
+  .k {
+    font: 500 12px/1.4 var(--mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .pill {
+    display: inline-block;
+    margin-left: 10px;
+    padding: 2px 9px;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    font-size: 10.5px;
+    letter-spacing: 0.06em;
+  }
+
+  .d {
+    max-width: 40ch;
+    font-size: 17px;
+    line-height: 1.45;
+    opacity: 0.82;
+  }
+
+  .bar {
+    display: none;
+  }
+
+  @media (max-width: 820px) {
+    .card :global(.pic),
+    .cap {
+      grid-column: 1 / -1;
+    }
+  }
+
+  /* Pinned: one viewport tall, cards side by side, the ground follows the
+     card in view. The script sets the section's height and --bg/--fg. */
+  .gal.is-pinned {
+    padding: 0;
+  }
+
+  .is-pinned .pin {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    overflow: hidden;
+    background: var(--bg);
+    color: var(--fg);
+    transition:
+      background-color 0.6s var(--ease),
+      color 0.6s var(--ease);
+  }
+
+  .is-pinned .gal-h {
+    position: absolute;
+    top: calc(28px + env(safe-area-inset-top, 0px));
+    left: 0;
+    right: 0;
+    max-width: none;
+    padding-inline: max(20px, 8vw);
+    z-index: 2;
+  }
+
+  .is-pinned .track {
+    position: absolute;
+    inset: 0 auto 0 0;
+    display: flex;
+    align-items: center;
+    gap: 4vw;
+    width: max-content;
+    padding-inline: max(20px, 8vw) 12vw;
+    will-change: transform;
+  }
+
+  .is-pinned .slide {
+    background: none;
+    color: inherit;
+    padding: 0;
+  }
+
+  .is-pinned .card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    width: min(62vw, 760px, calc((100svh - 260px) * 1.5));
+    margin: 0;
+    padding: 0;
+    row-gap: 14px;
+    align-items: baseline;
+    margin-top: 40px;
+  }
+
+  .is-pinned .card :global(.pic) {
+    grid-column: 1 / -1;
+  }
+
+  .is-pinned .cap {
+    grid-column: 1 / -1;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 6px 24px;
+    align-items: baseline;
+  }
+
+  .is-pinned .k {
+    text-align: right;
+  }
+
+  .is-pinned .d {
+    grid-column: 1 / -1;
+    max-width: 52ch;
+  }
+
+  .is-pinned .bar {
+    display: block;
+    position: absolute;
+    left: max(20px, 8vw);
+    right: max(20px, 8vw);
+    bottom: calc(30px + env(safe-area-inset-bottom, 0px));
+    height: 2px;
+    background: color-mix(in srgb, currentColor 18%, transparent);
+  }
+
+  .bar i {
+    position: absolute;
+    inset: 0;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+
+  @media (max-width: 820px) {
+    .is-pinned .card {
+      width: min(84vw, calc((100svh - 300px) * 1.5));
+    }
+
+    .is-pinned .name {
+      font-size: 34px;
+    }
+
+    .is-pinned .d {
+      font-size: 15px;
+    }
+  }
+</style>

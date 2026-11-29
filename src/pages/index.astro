@@ -1,0 +1,66 @@
+---
+import Base from "@layouts/Base.astro";
+import Wall from "@components/home/Wall.astro";
+import SelectedWork from "@components/home/SelectedWork.astro";
+import LoopSteps from "@components/home/LoopSteps.astro";
+import PostList from "@components/PostList.astro";
+import { getProjects, getPublishedPosts, isFeatured, projectUrl } from "@lib/content";
+import { vtName } from "@lib/vt";
+
+const projects = await getProjects();
+const featured = projects.filter(isFeatured);
+const others = projects.filter(p => !isFeatured(p));
+const posts = (await getPublishedPosts()).slice(0, 4);
+---
+
+<Base overlayHeader>
+  <Wall projects={projects} />
+  <SelectedWork projects={featured} />
+  <LoopSteps />
+
+  <section class="wrap block" aria-labelledby="more-title">
+    <div class="sec-h">
+      <h2 id="more-title">More Projects</h2>
+      <a class="lbl" href="/work">All work</a>
+    </div>
+    <ul class="index others">
+      {
+        others.map(p => (
+          <li>
+            <a href={projectUrl(p.id)}>
+              <span class="n" style={{ viewTransitionName: vtName("project-title", p.id) }}>
+                {p.data.name}
+              </span>
+              <span class="d">{p.data.summary}</span>
+              <span class="k">
+                {p.data.status === "coming-soon" ? <span class="soon">Coming soon</span> : p.data.kind}
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="wrap block" aria-labelledby="posts-title">
+    <div class="sec-h">
+      <h2 id="posts-title">Latest Posts</h2>
+      <a class="lbl" href="/blog">All Posts</a>
+    </div>
+    <PostList posts={posts} />
+  </section>
+</Base>
+
+<style>
+  .block {
+    margin-top: 96px;
+  }
+
+  .others .n {
+    width: fit-content;
+  }
+
+  .block :global(.posts) {
+    border-top: 0;
+  }
+</style>
