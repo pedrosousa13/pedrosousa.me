@@ -31,6 +31,7 @@ const lines = LOOP.flatMap((step, s) =>
         </ol>
         <div class="ticket" data-ticket aria-hidden="true">
           <div>
+            <span class="ex">Example ticket</span>
             <b>{TICKET.title}</b>
             <span>
               <span>{TICKET.ref}</span>
@@ -261,6 +262,12 @@ const lines = LOOP.flatMap((step, s) =>
     box-shadow: 0 20px 40px -20px #000;
   }
 
+  .ticket .ex {
+    font: 500 10px var(--mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    opacity: 0.6;
+  }
   .ticket b {
     font: 700 14px/1.25 var(--sans);
     letter-spacing: -0.01em;
