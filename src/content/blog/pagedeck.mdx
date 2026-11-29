@@ -17,7 +17,7 @@ import BarChart from "@components/BarChart.astro";
 
 TLDR: [Pagedeck](https://page.deck.cool) is a static-site framework for CMS-driven React sites. `pagedeck sync` reads your content through a loader into a SQLite store. `pagedeck build` renders every page to HTML and bundles JavaScript only for components whose module starts with `"use client"`, and only on the pages that render them. Content pages ship 0 bytes of JavaScript, and you never write a per-page or per-usage annotation.
 
-This is the last part of the [deck.cool series](/posts/deck-cool). The other decks are components. Pagedeck is the extra: a framework, and the thing every deck.cool site is built with.
+This is the last part of the [deck.cool series](/blog/deck-cool/). The other decks are components. Pagedeck is the extra: a framework, and the thing every deck.cool site is built with.
 
 The short version of why it exists: I wanted Astro, but built for React marketing sites from the start. Astro gets the output right. Writing a CMS-driven React site in it means wrappers and per-usage hydration directives.
 
@@ -104,7 +104,7 @@ A few rules follow from that:
 6 deploy   diff against the live manifest ──▶ upload, prune, file in history
 ```
 
-If you read [the content store series](/posts/content-store-part-1), the first half will look familiar. The idea is the same. Stop fetching what you already have. Sync the content into a local database once, keep it fresh incrementally, and let every read be a local query.
+If you read [the content store series](/blog/content-store-part-1/), the first half will look familiar. The idea is the same. Stop fetching what you already have. Sync the content into a local database once, keep it fresh incrementally, and let every read be a local query.
 
 A loader is the framework's whole interface to wherever your content lives. If you can list your content and detect what changed, you can write one:
 

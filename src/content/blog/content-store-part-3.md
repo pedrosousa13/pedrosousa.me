@@ -12,7 +12,7 @@ tags:
 description: "Serving CMS content from a local database sounds trivial until stories start referencing each other. Relations, cycles, and why dev mode reads differently than production. Part 3 of a series."
 ---
 
-TLDR: parts [1](/posts/content-store-part-1) and [2](/posts/content-store-part-2) covered why we sync Storyblok content into SQLite at EF and how the sync stays trustworthy. This part is about reading it back out, which sounds like the boring half until you remember that content references other content. Resolving those references locally, breaking reference cycles, and giving editors fresh reads in dev without slowing production is where the read side earns its keep.
+TLDR: parts [1](/blog/content-store-part-1/) and [2](/blog/content-store-part-2/) covered why we sync Storyblok content into SQLite at EF and how the sync stays trustworthy. This part is about reading it back out, which sounds like the boring half until you remember that content references other content. Resolving those references locally, breaking reference cycles, and giving editors fresh reads in dev without slowing production is where the read side earns its keep.
 
 ## Table of contents
 

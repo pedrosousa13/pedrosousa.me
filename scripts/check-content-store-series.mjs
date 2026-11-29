@@ -25,17 +25,23 @@ const posts = [
 ];
 
 for (const post of posts) {
-  const html = readFileSync(`dist/posts/${post.slug}/index.html`, "utf8");
+  const html = readFileSync(`dist/blog/${post.slug}/index.html`, "utf8");
   const seriesRail = html.match(
     /<aside[^>]+aria-label="The content store series"[\s\S]*?<\/aside>/
   )?.[0];
 
   assert.ok(seriesRail, `${post.slug} renders the series rail`);
 
-  for (const seriesPost of posts) {
+  assert.match(
+    seriesRail,
+    new RegExp(`aria-current="page"[^>]*>${post.title}<`),
+    `${post.slug} marks itself as the current part`
+  );
+
+  for (const seriesPost of posts.filter(p => p.slug !== post.slug)) {
     assert.match(
       seriesRail,
-      new RegExp(`href="/posts/${seriesPost.slug}/"`),
+      new RegExp(`href="/blog/${seriesPost.slug}/"`),
       `${post.slug} links to ${seriesPost.slug} from the series rail`
     );
   }
@@ -53,7 +59,7 @@ for (const post of posts) {
 
   assert.match(
     html,
-    new RegExp(`href="/posts/${nextPost.slug}/"`),
+    new RegExp(`href="/blog/${nextPost.slug}/"`),
     `${post.slug} links to the next series article`
   );
   assert.match(

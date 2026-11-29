@@ -79,7 +79,7 @@ Progress is one versioned object in `localStorage`. There's no account and no se
 
 ## How it's built
 
-Vimaminute is a static site built with [Pagedeck](https://page.deck.cool), my own framework from the [deck.cool](/posts/deck-cool) family. Lessons are markdown files, and `pagedeck sync` checks every lesson against a schema and fails the build on a bad field. The player is one React island, and the index and keys pages don't load CodeMirror at all.
+Vimaminute is a static site built with [Pagedeck](https://page.deck.cool), my own framework from the [deck.cool](/blog/deck-cool/) family. Lessons are markdown files, and `pagedeck sync` checks every lesson against a schema and fails the build on a bad field. The player is one React island, and the index and keys pages don't load CodeMirror at all.
 
 It's served from Cloudflare with a strict Content Security Policy: scripts only from the site itself, no frames, no forms.
 

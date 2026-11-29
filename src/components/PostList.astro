@@ -1,0 +1,61 @@
+---
+import { formatDate, postUrl, seriesOf, type Post } from "@lib/content";
+import { vtName } from "@lib/vt";
+
+export interface Props {
+  posts: Post[];
+  showSeries?: boolean;
+}
+
+const { posts, showSeries = false } = Astro.props;
+---
+
+<ul class:list={["index posts", { series: showSeries }]}>
+  {
+    posts.map(post => {
+      const series = showSeries ? seriesOf(post.id) : undefined;
+      return (
+        <li>
+          <a href={postUrl(post.id)}>
+            <span class="k start">
+              <time datetime={post.data.pubDatetime.toISOString()}>{formatDate(post.data.pubDatetime)}</time>
+            </span>
+            <span class="n" style={{ viewTransitionName: vtName("post-title", post.id) }}>
+              {post.data.title}
+            </span>
+            {showSeries && (
+              <span class="k">
+                {series && `${series.name} · part ${series.part} of ${series.total}`}
+              </span>
+            )}
+          </a>
+        </li>
+      );
+    })
+  }
+</ul>
+
+<style>
+  .posts {
+    border-top: 1px solid var(--ink);
+  }
+
+  .posts li > a {
+    grid-template-columns: 2fr 10fr;
+  }
+
+  .posts.series li > a {
+    grid-template-columns: 2fr 7fr 3fr;
+  }
+
+  .n {
+    width: fit-content;
+  }
+
+  @media (max-width: 860px) {
+    .posts li > a,
+    .posts.series li > a {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

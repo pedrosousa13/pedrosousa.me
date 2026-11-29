@@ -1,0 +1,209 @@
+---
+import { render } from "astro:content";
+import Base from "@layouts/Base.astro";
+import {
+  formatDate,
+  getPublishedPosts,
+  postUrl,
+  seriesOf,
+  type Post,
+} from "@lib/content";
+import { vtName } from "@lib/vt";
+import "@styles/prose.css";
+
+export async function getStaticPaths() {
+  return (await getPublishedPosts()).map(post => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+interface Props {
+  post: Post;
+}
+
+const { post } = Astro.props;
+const { title, description, pubDatetime, modDatetime, ogImage, canonicalURL } = post.data;
+const { Content, remarkPluginFrontmatter } = await render(post);
+const readingTime: string | undefined = remarkPluginFrontmatter.readingTime;
+
+const published = new Set((await getPublishedPosts()).map(p => p.id));
+const series = seriesOf(post.id);
+const next = series?.parts.find(p => p.part === series.part + 1 && published.has(p.slug));
+
+const og = typeof ogImage === "string" ? ogImage : (ogImage?.src ?? `${postUrl(post.id)}index.png`);
+---
+
+<Base
+  title={title}
+  description={description}
+  ogImage={og}
+  canonicalURL={canonicalURL}
+  pubDatetime={pubDatetime}
+  modDatetime={modDatetime}
+>
+  <article>
+    <header class="wrap p-head post-head">
+      <a class="back" href="/blog">← Blog</a>
+      <div class="grid">
+        <h1 style={{ viewTransitionName: vtName("post-title", post.id) }}>{title}</h1>
+      </div>
+      <p class="lbl meta-line">
+        <time datetime={pubDatetime.toISOString()}>{formatDate(pubDatetime)}</time>
+        {readingTime && <> · {readingTime}</>}
+        {series && <> · {series.name} series, part {series.part} of {series.total}</>}
+      </p>
+    </header>
+
+    {
+      series && (
+        <aside class="wrap" aria-label={`${series.name} series`}>
+          <ol class="rail">
+            {series.parts.map(part => {
+              const current = part.slug === post.id;
+              return (
+                <li class:list={{ current }}>
+                  <span class="i">{String(part.part).padStart(2, "0")}</span>
+                  {current ? (
+                    <span aria-current="page">{part.title}</span>
+                  ) : published.has(part.slug) ? (
+                    <a href={postUrl(part.slug)}>{part.title}</a>
+                  ) : (
+                    <span class="later">{part.title}</span>
+                  )}
+                </li>
+              );
+            })}
+          </ol>
+        </aside>
+      )
+    }
+
+    <div class="wrap grid">
+      <div class="prose" data-pagefind-body>
+        <Content />
+      </div>
+    </div>
+
+    {
+      next && series && (
+        <nav class="wrap next" aria-label={`Next in the ${series.name} series`}>
+          <span class="lbl">Next in series</span>
+          <a href={postUrl(next.slug)}>
+            {String(next.part).padStart(2, "0")} · {next.title}
+          </a>
+        </nav>
+      )
+    }
+  </article>
+
+  <section class="wrap comments" aria-label="Comments">
+    <div class="sec-h"><h2>Comments</h2></div>
+    {
+      /* The old blog mapped threads by pathname (posts/<slug>/). A fixed term
+         keeps those threads attached now that Posts live under /blog. */
+    }
+    <script
+      is:inline
+      src="https://giscus.app/client.js"
+      data-repo="pedrosousa13/psousa.dev-astro"
+      data-repo-id="R_kgDOLH8YKA"
+      data-category="Announcements"
+      data-category-id="DIC_kwDOLH8YKM4Ccl4a"
+      data-mapping="specific"
+      data-term={`posts/${post.id}/`}
+      data-strict="0"
+      data-reactions-enabled="1"
+      data-emit-metadata="0"
+      data-input-position="top"
+      data-theme="preferred_color_scheme"
+      data-lang="en"
+      data-loading="lazy"
+      crossorigin="anonymous"
+      async></script>
+  </section>
+</Base>
+
+<style>
+  .p-head.post-head h1 {
+    grid-column: 1 / 11;
+    font-size: clamp(36px, 5.6vw, 76px);
+    line-height: 0.98;
+  }
+
+  .meta-line {
+    margin: 18px 0 0;
+  }
+
+  .rail {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px var(--gap);
+    margin: 0 0 32px;
+    padding: 14px 0;
+    list-style: none;
+    border-block: 1px solid var(--rule);
+    font-size: 14px;
+    color: var(--grey);
+  }
+
+  .rail li {
+    display: flex;
+    gap: 10px;
+  }
+
+  .rail .i {
+    font: 500 12px/1.6 var(--mono);
+    color: var(--red);
+  }
+
+  .rail .current {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .rail a {
+    text-decoration: none;
+  }
+
+  .rail a:hover {
+    color: var(--red);
+  }
+
+  .prose {
+    grid-column: 1 / 9;
+  }
+
+  .next {
+    display: grid;
+    gap: 6px;
+    margin-top: 48px;
+  }
+
+  .next a {
+    padding-top: 12px;
+    border-top: 1px solid var(--ink);
+    font: 600 22px/1.25 var(--sans);
+    letter-spacing: -0.015em;
+    text-decoration: none;
+  }
+
+  .next a:hover {
+    color: var(--red);
+  }
+
+  .comments {
+    margin-top: 64px;
+  }
+
+  @media (max-width: 960px) {
+    .p-head.post-head h1,
+    .prose {
+      grid-column: 1 / -1;
+    }
+
+    .rail {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

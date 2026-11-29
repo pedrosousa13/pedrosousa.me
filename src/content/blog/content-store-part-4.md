@@ -12,7 +12,7 @@ tags:
 description: "Once your CMS content lives in a real database, weird doors open: ranking components by fold position, generating your imports from usage data, and CI builds that never sync. Final part of the series."
 ---
 
-TLDR: final part. Parts [1](/posts/content-store-part-1) through [3](/posts/content-store-part-3) covered syncing Storyblok content into SQLite at EF and reading it back out. This one is about the unplanned wins: things that became possible only because the content sits in a real database. Component usage analytics that decide which imports are eager and which are lazy, and database snapshots that let CI skip syncing entirely.
+TLDR: final part. Parts [1](/blog/content-store-part-1/) through [3](/blog/content-store-part-3/) covered syncing Storyblok content into SQLite at EF and reading it back out. This one is about the unplanned wins: things that became possible only because the content sits in a real database. Component usage analytics that decide which imports are eager and which are lazy, and database snapshots that let CI skip syncing entirely.
 
 ## Table of contents
 

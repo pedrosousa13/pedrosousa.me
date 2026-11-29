@@ -15,7 +15,7 @@ export default (post: CollectionEntry<"blog">) => {
       }}
     >
       <div style={{ display: "flex", fontSize: 30, color: "#949aa8" }}>
-        -- psousa.dev
+        -- pedrosousa.me
       </div>
 
       <div

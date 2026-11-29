@@ -18,7 +18,7 @@ import BarChart from "@components/BarChart.astro";
 
 TLDR: [drawerdeck](https://drawer.deck.cool) is an unstyled React drawer, the bottom-sheet kind. Other drawers drive the drag from JavaScript on every pointer move. In drawerdeck, the sheet sits in a scroll-snap container, so the browser drags it, flings it and settles it. `<dialog>` handles the top layer, the focus trap and Escape, with no portal. It is 8.99 KB min+gzip and in beta.
 
-This is part 3 of the [deck.cool series](/posts/deck-cool). Drawerdeck is the newest deck, and it uses the same idea as [carouseldeck](/posts/carouseldeck): let the browser scroll.
+This is part 3 of the [deck.cool series](/blog/deck-cool/). Drawerdeck is the newest deck, and it uses the same idea as [carouseldeck](/blog/carouseldeck/): let the browser scroll.
 
 Drawers have a second problem on top of the JavaScript drag. They rebuild what `<dialog>` already gives you. They portal the sheet to the end of the body, trap focus by hand, make the page behind inert and listen for Escape. The browser does all of that for a modal dialog.
 

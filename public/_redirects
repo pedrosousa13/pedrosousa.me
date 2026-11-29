@@ -1,0 +1,8 @@
+# The blog moved from /posts to /blog, and tag pages are gone.
+/posts /blog 301
+/posts/ /blog 301
+/posts/:slug /blog/:slug 301
+/posts/:slug/ /blog/:slug/ 301
+/posts/:slug/index.png /blog/:slug/index.png 301
+/tags /blog 301
+/tags/* /blog 301

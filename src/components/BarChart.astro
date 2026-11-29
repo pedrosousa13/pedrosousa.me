@@ -79,7 +79,7 @@ const percent = (value: number) => (max === 0 ? 0 : (value / max) * 100);
   }
   .bar-chart__title {
     margin-bottom: 0.75rem;
-    color: var(--color-text-base);
+    color: var(--ink);
     font-size: 0.95rem;
     font-weight: 600;
   }
@@ -95,14 +95,14 @@ const percent = (value: number) => (max === 0 ? 0 : (value / max) * 100);
     grid-template-columns: 11rem 1fr;
     align-items: center;
     gap: 12px;
-    color: var(--color-dim);
+    color: var(--grey);
     font-size: 0.85rem;
   }
   .bar-chart__label {
     text-align: right;
   }
   .is-highlight {
-    color: var(--color-text-base);
+    color: var(--ink);
     font-weight: 600;
   }
   .bar-chart__track {
@@ -111,7 +111,7 @@ const percent = (value: number) => (max === 0 ? 0 : (value / max) * 100);
     gap: 2px;
     /* Leaves room for the value after the longest bar. */
     padding-right: 5rem;
-    border-left: 1px solid var(--color-border);
+    border-left: 1px solid var(--rule);
   }
   .bar-chart__bar {
     flex-shrink: 0;
@@ -122,7 +122,7 @@ const percent = (value: number) => (max === 0 ? 0 : (value / max) * 100);
     border-radius: 0 4px 4px 0;
   }
   .is-highlight .bar-chart__bar {
-    background-color: var(--color-accent);
+    background-color: var(--red);
   }
   .is-highlight .bar-chart__bar.is-muted {
     background-color: var(--bar-muted);
@@ -134,7 +134,7 @@ const percent = (value: number) => (max === 0 ? 0 : (value / max) * 100);
   }
   .bar-chart__caption {
     margin-top: 0.75rem;
-    color: var(--color-dim);
+    color: var(--grey);
     font-size: 0.85rem;
   }
   @media (max-width: 520px) {

@@ -14,7 +14,7 @@ description: "Syncing content into SQLite is easy. Keeping that copy honest is t
 
 TLDR: part 1 covered why we sync Storyblok content into a local SQLite database at EF. This part covers the sync engine, which is where all the actual difficulty lives. Copying data is easy. Keeping the copy trustworthy while content gets moved, translated, and edited by people who owe you nothing is the real work.
 
-If you have not read [part 1](/posts/content-store-part-1), the short version: instead of asking the CMS API for content on every request or build, we sync everything into SQLite once and keep it fresh incrementally. Every read after that is a local query.
+If you have not read [part 1](/blog/content-store-part-1/), the short version: instead of asking the CMS API for content on every request or build, we sync everything into SQLite once and keep it fresh incrementally. Every read after that is a local query.
 
 ## Table of contents
 
