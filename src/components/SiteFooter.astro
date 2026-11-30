@@ -3,10 +3,7 @@ import { SOCIALS } from "@config";
 ---
 
 <footer class="wrap">
-  <p class="love">
-    Made in <b>Switzerland</b> with <i aria-hidden="true">♥</i>
-    <span class="sr-only">love</span>
-  </p>
+  <p>© {new Date().getFullYear()} Pedro Sousa</p>
   <ul>
     {SOCIALS.filter(s => s.active).map(s => (
       <li>
@@ -37,16 +34,6 @@ import { SOCIALS } from "@config";
 
   p {
     margin: 0;
-  }
-
-  b {
-    color: var(--ink);
-    font-weight: 500;
-  }
-
-  i {
-    color: var(--red);
-    font-style: normal;
   }
 
   ul {
