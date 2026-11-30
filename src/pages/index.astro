@@ -4,13 +4,8 @@ import Wall from "@components/home/Wall.astro";
 import SelectedWork from "@components/home/SelectedWork.astro";
 import LoopSteps from "@components/home/LoopSteps.astro";
 import PostList from "@components/PostList.astro";
-import {
-  getProjects,
-  getPublishedPosts,
-  isFeatured,
-  projectUrl,
-} from "@lib/content";
-import { vtName } from "@lib/vt";
+import ProjectCard from "@components/ProjectCard.astro";
+import { getProjects, getPublishedPosts, isFeatured } from "@lib/content";
 
 const projects = await getProjects();
 const featured = projects.filter(isFeatured);
@@ -30,28 +25,14 @@ const posts = (await getPublishedPosts()).slice(0, 4);
         All work
       </a>
     </div>
-    <ul class="index others">
+    <div class="cards">
       {others.map(p => (
-        <li>
-          <a href={projectUrl(p.id)}>
-            <span
-              class="n"
-              style={{ viewTransitionName: vtName("project-title", p.id) }}
-            >
-              {p.data.name}
-            </span>
-            <span class="d">{p.data.summary}</span>
-            <span class="k">
-              {p.data.status === "coming-soon" ? (
-                <span class="soon">Coming soon</span>
-              ) : (
-                p.data.kind
-              )}
-            </span>
-          </a>
-        </li>
+        <ProjectCard
+          project={p}
+          sizes="(max-width: 520px) 100vw, (max-width: 860px) 50vw, 400px"
+        />
       ))}
-    </ul>
+    </div>
   </section>
 
   <section class="wrap block" aria-labelledby="posts-title">
@@ -68,10 +49,6 @@ const posts = (await getPublishedPosts()).slice(0, 4);
 <style>
   .block {
     margin-top: 96px;
-  }
-
-  .others .n {
-    width: fit-content;
   }
 
   .block :global(.posts) {

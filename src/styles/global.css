@@ -170,6 +170,25 @@ svg {
   color: var(--red);
 }
 
+/* A grid of ProjectCards: three across, then two, then one. */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 40px var(--gap);
+}
+
+@media (max-width: 860px) {
+  .cards {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .cards {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* Page head: back link, very large h1, meta on the right. */
 .p-head {
   padding-block: 40px 28px;
