@@ -18,12 +18,14 @@ links:
   - { label: GitHub, url: "https://github.com/pedrosousa13/JSON-Bonsai" }
 cover:
   type: type-card
-  label: JMESPath, scoped to data[]
+  label: 981 KB of JSON on one line
   code: |-
-    [?postId == `1`]
-      .{name: name,
-        email: email}
-  foot: [16 nodes, 2 levels deep]
+    {"orders":[{"id":10000,…
+    ↓
+    ▾ orders: [ 6000 items ]
+      ▸ 0: { 5 keys }
+      ▸ 1: { 5 keys }
+  foot: ["93,002 nodes", Tree view]
 gallery:
   - {
       type: screenshot,
