@@ -334,9 +334,57 @@ span.btn.alt:hover {
   animation-timing-function: var(--ease);
 }
 
-::view-transition-old(root),
+/* The old page leaves before the new one arrives, so the two never show
+   half-faded on top of each other. */
+::view-transition-old(root) {
+  animation: 120ms var(--ease) both vt-out;
+}
+
 ::view-transition-new(root) {
-  animation-duration: calc(var(--dur) * 0.6);
+  animation: 240ms 80ms var(--ease) both vt-in;
+}
+
+/* A morphing image or title drops its old snapshot at once and moves only the
+   new one: scaling the old card image or the small title up into the page
+   showed both, blurred and doubled. */
+::view-transition-old(*.project-media) {
+  animation: 90ms linear both vt-out;
+}
+
+::view-transition-old(*.project-title),
+::view-transition-old(*.post-title) {
+  animation: none;
+  opacity: 0;
+}
+
+::view-transition-new(*.project-media),
+::view-transition-new(*.project-title),
+::view-transition-new(*.post-title) {
+  animation: none;
+}
+
+/* The card is 4:3 and the hero 2:1: crop to the moving box, don't stretch. */
+::view-transition-old(*.project-media),
+::view-transition-new(*.project-media) {
+  height: 100%;
+  object-fit: cover;
+}
+
+::view-transition-image-pair(*.project-media) {
+  overflow: clip;
+  border-radius: 6px;
+}
+
+@keyframes vt-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes vt-in {
+  from {
+    opacity: 0;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

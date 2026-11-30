@@ -3,6 +3,7 @@
 // colour panel and hands the item to the renderer registered for its type.
 import type { AstroComponentFactory } from "astro/runtime/server/index.js";
 import type { Media, MediaType } from "@lib/content";
+import type { Vt } from "@lib/vt";
 import Screenshot from "./Screenshot.astro";
 import Scene from "./Scene.astro";
 import Artwork from "./Artwork.astro";
@@ -28,7 +29,7 @@ export interface Props {
   fit?: "box" | "natural";
   // Items whose card already names them get empty alt text.
   decorative?: boolean;
-  vt?: string;
+  vt?: Vt;
   class?: string;
 }
 
@@ -49,7 +50,7 @@ const Renderer = RENDERERS[media.type] as AstroComponentFactory;
 
 <div
   class:list={["media", `media-${media.type}`, fit, `ink-${ink}`, className]}
-  style={{ "--c": color, viewTransitionName: vt }}
+  style={{ "--c": color, ...vt }}
 >
   <Renderer
     media={media}

@@ -10,7 +10,7 @@ import {
   type Project,
 } from "@lib/content";
 import { getImage } from "astro:assets";
-import { vtName } from "@lib/vt";
+import { vt } from "@lib/vt";
 
 export async function getStaticPaths() {
   return (await getProjects()).map(project => ({
@@ -53,7 +53,7 @@ const poster = recording
         ← All work
       </a>
       <div class="grid">
-        <h1 style={{ viewTransitionName: vtName("project-title", project.id) }}>
+        <h1 style={vt("project-title", project.id)}>
           {name}
         </h1>
         <div class="meta">
@@ -70,7 +70,7 @@ const poster = recording
         ink={ink}
         sizes="(max-width: 1280px) 100vw, 1240px"
         eager
-        vt={vtName("project-media", project.id)}
+        vt={vt("project-media", project.id)}
         class="hero"
       />
     </div>

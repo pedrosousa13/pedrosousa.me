@@ -5,7 +5,7 @@
 // colour.
 import Media from "@components/media/Media.astro";
 import { INK, projectUrl, type Project } from "@lib/content";
-import { vtName } from "@lib/vt";
+import { vt } from "@lib/vt";
 
 export interface Props {
   projects: Project[];
@@ -40,15 +40,13 @@ const pad = (n: number) => String(n).padStart(2, "0");
                 ink={ink}
                 sizes="(max-width: 820px) 88vw, 760px"
                 decorative
-                vt={vtName("project-media", project.id)}
+                vt={vt("project-media", project.id)}
                 class="pic"
               />
               <span class="cap">
                 <span
                   class="name"
-                  style={{
-                    viewTransitionName: vtName("project-title", project.id),
-                  }}
+                  style={vt("project-title", project.id)}
                 >
                   {name}
                 </span>

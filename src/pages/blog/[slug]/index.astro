@@ -8,7 +8,7 @@ import {
   seriesOf,
   type Post,
 } from "@lib/content";
-import { vtName } from "@lib/vt";
+import { vt } from "@lib/vt";
 import "@styles/prose.css";
 
 export async function getStaticPaths() {
@@ -54,7 +54,7 @@ const og =
         ← Blog
       </a>
       <div class="grid">
-        <h1 style={{ viewTransitionName: vtName("post-title", post.id) }}>
+        <h1 style={vt("post-title", post.id)}>
           {title}
         </h1>
       </div>

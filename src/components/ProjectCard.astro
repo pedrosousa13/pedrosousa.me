@@ -1,7 +1,7 @@
 ---
 import Media from "@components/media/Media.astro";
 import { projectUrl, type Project } from "@lib/content";
-import { vtName } from "@lib/vt";
+import { vt } from "@lib/vt";
 
 export interface Props {
   project: Project;
@@ -23,13 +23,13 @@ const { name, kind, status, summary, cover, color, ink } = project.data;
     sizes={sizes}
     eager={eager}
     decorative
-    vt={vtName("project-media", project.id)}
+    vt={vt("project-media", project.id)}
     class="card-media"
   />
   <div class="t">
     <Heading
       class="name"
-      style={{ viewTransitionName: vtName("project-title", project.id) }}
+      style={vt("project-title", project.id)}
     >
       {name}
     </Heading>

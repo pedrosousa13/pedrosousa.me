@@ -1,6 +1,6 @@
 ---
 import { formatDate, postUrl, seriesOf, type Post } from "@lib/content";
-import { vtName } from "@lib/vt";
+import { vt } from "@lib/vt";
 
 export interface Props {
   posts: Post[];
@@ -23,7 +23,7 @@ const { posts, showSeries = false } = Astro.props;
           </span>
           <span
             class="n"
-            style={{ viewTransitionName: vtName("post-title", post.id) }}
+            style={vt("post-title", post.id)}
           >
             {post.data.title}
           </span>
