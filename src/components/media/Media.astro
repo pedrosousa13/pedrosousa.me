@@ -51,7 +51,13 @@ const Renderer = RENDERERS[media.type] as AstroComponentFactory;
   class:list={["media", `media-${media.type}`, fit, `ink-${ink}`, className]}
   style={{ "--c": color, viewTransitionName: vt }}
 >
-  <Renderer media={media} sizes={sizes} eager={eager} decorative={decorative} />
+  <Renderer
+    media={media}
+    sizes={sizes}
+    eager={eager}
+    decorative={decorative}
+    fit={fit}
+  />
 </div>
 
 <style is:global>

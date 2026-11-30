@@ -9,9 +9,24 @@ export interface Props {
   sizes: string;
   eager: boolean;
   decorative: boolean;
+  fit: "box" | "natural";
 }
 
-const { media, sizes, eager, decorative } = Astro.props;
+const { media, sizes, eager, decorative, fit } = Astro.props;
+// A phone is narrower than the panel that holds it: about 30% of a box's
+// width, and up to 60% of a natural column. Scale each length in sizes so the
+// browser doesn't fetch a panel-wide file for it.
+const phoneShare = fit === "box" ? 0.3 : 0.6;
+const imageSizes =
+  media.frame === "phone"
+    ? sizes
+        .split(",")
+        .map(part => {
+          const [, query = "", length] = part.trim().match(/^(\(.+\)\s+)?(.+)$/)!;
+          return `${query}calc(${length} * ${phoneShare})`;
+        })
+        .join(", ")
+    : sizes;
 const { x, y, zoom } = media.focus;
 const origin = `${x * 100}% ${y * 100}%`;
 const viewport =
@@ -34,8 +49,8 @@ const viewport =
       <Image
         src={media.image}
         alt={decorative ? "" : media.alt}
-        widths={[400, 640, 960, 1280, 1600]}
-        sizes={sizes}
+        widths={[240, 400, 640, 960, 1280, 1600]}
+        sizes={imageSizes}
         loading={eager ? "eager" : "lazy"}
         fetchpriority={eager ? "high" : undefined}
         style={{
