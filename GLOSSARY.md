@@ -34,10 +34,6 @@ _Avoid_: Stage, state, maturity
 The Status of a Project that is not yet available to the public but is shown on the site.
 _Avoid_: Beta, WIP, in development, unreleased
 
-**Decision**:
-A recorded architecture decision of a Project, shown on its Project page by title and date.
-_Avoid_: ADR (in user-facing copy), note, rationale
-
 ### Writing
 
 **Post**:

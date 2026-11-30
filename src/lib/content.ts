@@ -4,7 +4,6 @@ import { SERIES } from "../data/series";
 
 export type Project = CollectionEntry<"projects">;
 export type Post = CollectionEntry<"blog">;
-export type Decision = CollectionEntry<"decisions">;
 export type Media = Project["data"]["cover"];
 export type MediaType = Media["type"];
 
@@ -29,18 +28,6 @@ export async function getProjects(): Promise<Project[]> {
 }
 
 export const isFeatured = (p: Project) => p.data.featured !== undefined;
-
-// A Project's Decisions come only from the public repos it lists, so a
-// private Project shows none.
-export async function getDecisions(project: Project): Promise<Decision[]> {
-  const repos = new Set(project.data.repos);
-  return (await getCollection("decisions", d => repos.has(d.data.repo))).sort(
-    (a, b) =>
-      b.data.date.getTime() - a.data.date.getTime() ||
-      a.data.repo.localeCompare(b.data.repo) ||
-      b.data.number - a.data.number
-  );
-}
 
 // The Project's Post, only once it is published.
 export async function getProjectPost(

@@ -21,15 +21,7 @@ Node 24. Scheduled Posts (a `pubDatetime` in the future) show in `npm run dev` a
 1. Add one file, `src/content/projects/<slug>.mdx`. The slug becomes `/work/<slug>`. Copy an existing Project with the same kind of cover; `src/content.config.ts` has the schema with a comment on every field. The body is the Project page's prose.
 2. Put its images in `src/assets/projects/<slug>/` and point `cover` and `gallery` at them. Each item has a `type`: `screenshot` (with a `frame` and an optional `focus` crop), `scene`, `artwork` or `type-card`. Every image needs a real `alt`.
 3. To put it in the home gallery, give it `featured: 1` to `6` and move the others so each number is used once.
-4. If it has public repos, list them under `repos:` and refresh its Decisions:
-
-   ```sh
-   GITHUB_TOKEN=$(gh auth token) node scripts/sync-decisions.mjs
-   ```
-
-   This rewrites `src/data/decisions.json` from `docs/adr` in every listed repo. A Project without `repos` shows no Decisions.
-
-5. `post:` links its Post. The link shows only once that Post is published.
+4. `post:` links its Post. The link shows only once that Post is published.
 
 ## Old URLs
 

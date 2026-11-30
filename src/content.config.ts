@@ -1,5 +1,5 @@
 import { SITE } from "@config";
-import { glob, file } from "astro/loaders";
+import { glob } from "astro/loaders";
 import { defineCollection, reference } from "astro:content";
 import { z } from "astro/zod";
 
@@ -77,8 +77,6 @@ const projects = defineCollection({
       // The Project's own site. When present, the Project page links to it first.
       site: link.optional(),
       links: z.array(link).default([]),
-      // owner/name of each public repo. Decisions are shown only for these.
-      repos: z.array(z.string()).default([]),
       cover: media,
       gallery: z.array(media).default([]),
       // A real capture of the Project in use: public/recordings/<file>.webm and .mp4.
@@ -99,16 +97,4 @@ const projects = defineCollection({
   },
 });
 
-// Written by scripts/sync-decisions.mjs from each public repo's docs/adr.
-const decisions = defineCollection({
-  loader: file("src/data/decisions.json"),
-  schema: z.object({
-    repo: z.string(),
-    number: z.number(),
-    title: z.string(),
-    date: z.coerce.date(),
-    url: z.string().url(),
-  }),
-});
-
-export const collections = { blog, projects, decisions };
+export const collections = { blog, projects };

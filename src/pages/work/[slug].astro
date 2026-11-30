@@ -4,7 +4,6 @@ import Base from "@layouts/Base.astro";
 import Media from "@components/media/Media.astro";
 import {
   formatDate,
-  getDecisions,
   getProjectPost,
   getProjects,
   postUrl,
@@ -40,14 +39,11 @@ const {
   packages,
 } = project.data;
 const { Content } = await render(project);
-const decisions = await getDecisions(project);
 const post = await getProjectPost(project);
 const comingSoon = status === "coming-soon";
 const poster = recording
   ? await getImage({ src: recording.poster, width: 1280, format: "webp" })
   : undefined;
-const titleParts = (title: string) => title.split(/(`[^`]+`)/);
-const repoName = (repo: string) => repo.split("/")[1];
 ---
 
 <Base title={name} description={summary}>
@@ -156,34 +152,6 @@ const repoName = (repo: string) => repo.split("/")[1];
       </section>
     )}
 
-    {decisions.length > 0 && (
-      <section class="wrap block" data-pagefind-ignore>
-        <div class="sec-h">
-          <h2>Decisions</h2>
-          <span class="lbl">{decisions.length}</span>
-        </div>
-        <ul class="index dec">
-          {decisions.map(({ data }) => (
-            <li>
-              <a href={data.url}>
-                <span class="k start">
-                  <time datetime={data.date.toISOString().slice(0, 10)}>
-                    {formatDate(data.date)}
-                  </time>
-                </span>
-                <span class="n">
-                  {titleParts(data.title).map(part =>
-                    part.startsWith("`") ? <code>{part.slice(1, -1)}</code> : part
-                  )}
-                </span>
-                <span class="k">{repoName(data.repo)}</span>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </section>
-    )}
-
     {post && (
       <section class="wrap block" data-pagefind-ignore>
         <div class="sec-h">
@@ -250,9 +218,6 @@ const repoName = (repo: string) => repo.split("/")[1];
     border-radius: 6px;
     background: var(--ink);
   }
-  .dec code {
-    font: 500 0.9em var(--mono);
-  }
   .gallery {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -299,10 +264,6 @@ const repoName = (repo: string) => repo.split("/")[1];
     font-size: 14px;
   }
 
-  .dec li > a {
-    grid-template-columns: 2fr 8fr 2fr;
-  }
-
   .posts li > a {
     grid-template-columns: 2fr 10fr;
   }
@@ -326,7 +287,6 @@ const repoName = (repo: string) => repo.split("/")[1];
       grid-template-columns: 1fr;
     }
 
-    .dec li > a,
     .posts li > a {
       grid-template-columns: 1fr;
     }
