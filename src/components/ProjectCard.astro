@@ -7,9 +7,11 @@ export interface Props {
   project: Project;
   sizes: string;
   eager?: boolean;
+  // The card's heading level, one below the section it sits in.
+  heading?: "h2" | "h3";
 }
 
-const { project, sizes, eager } = Astro.props;
+const { project, sizes, eager, heading: Heading = "h3" } = Astro.props;
 const { name, kind, status, summary, cover, color, ink } = project.data;
 ---
 
@@ -25,9 +27,12 @@ const { name, kind, status, summary, cover, color, ink } = project.data;
     class="card-media"
   />
   <div class="t">
-    <h3 style={{ viewTransitionName: vtName("project-title", project.id) }}>
+    <Heading
+      class="name"
+      style={{ viewTransitionName: vtName("project-title", project.id) }}
+    >
       {name}
-    </h3>
+    </Heading>
     <span class="k">
       {status === "coming-soon" ? <span class="soon">Coming soon</span> : kind}
     </span>
@@ -62,14 +67,14 @@ const { name, kind, status, summary, cover, color, ink } = project.data;
     gap: 12px;
   }
 
-  h3 {
+  .name {
     margin: 0;
     font: 600 19px/1.2 var(--sans);
     letter-spacing: -0.015em;
     width: fit-content;
   }
 
-  .card:hover h3 {
+  .card:hover .name {
     color: var(--red);
   }
 

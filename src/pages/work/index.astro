@@ -27,6 +27,7 @@ const projects = await getProjects();
         <ProjectCard
           project={project}
           eager={i < 3}
+          heading="h2"
           sizes="(max-width: 520px) 100vw, (max-width: 860px) 50vw, 400px"
         />
       ))}
