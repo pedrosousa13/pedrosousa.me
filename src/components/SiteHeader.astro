@@ -42,10 +42,12 @@ const isCurrent = (href: string) =>
     padding-top: env(safe-area-inset-top, 0px);
   }
 
+  /* Over the home hero: the hero sets --hero-fg as its colour changes. */
   .site.overlay {
     position: absolute;
     inset: 0 0 auto;
-    color: var(--chalk);
+    color: var(--hero-fg, var(--chalk));
+    transition: color 1s var(--ease);
   }
 
   nav {
@@ -88,7 +90,7 @@ const isCurrent = (href: string) =>
 
   .overlay ul a:hover,
   .overlay ul a[aria-current="page"] {
-    color: #fff;
+    color: inherit;
     text-decoration: underline;
     text-underline-offset: 4px;
   }

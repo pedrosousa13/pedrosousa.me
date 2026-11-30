@@ -1,6 +1,6 @@
 ---
 import Base from "@layouts/Base.astro";
-import Wall from "@components/home/Wall.astro";
+import Hero from "@components/home/Hero.astro";
 import SelectedWork from "@components/home/SelectedWork.astro";
 import LoopSteps from "@components/home/LoopSteps.astro";
 import PostList from "@components/PostList.astro";
@@ -14,7 +14,7 @@ const posts = (await getPublishedPosts()).slice(0, 4);
 ---
 
 <Base overlayHeader>
-  <Wall projects={projects} />
+  <Hero projects={projects} />
   <SelectedWork projects={featured} />
   <LoopSteps />
 

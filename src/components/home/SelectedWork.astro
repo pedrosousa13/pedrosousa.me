@@ -4,7 +4,7 @@
 // it and scrolls the cards sideways while the ground takes each Project's
 // colour.
 import Media from "@components/media/Media.astro";
-import { projectUrl, type Project } from "@lib/content";
+import { INK, projectUrl, type Project } from "@lib/content";
 import { vtName } from "@lib/vt";
 
 export interface Props {
@@ -12,7 +12,6 @@ export interface Props {
 }
 
 const { projects } = Astro.props;
-const INK = { dark: "#111214", light: "#f2f6f5" } as const;
 const pad = (n: number) => String(n).padStart(2, "0");
 ---
 

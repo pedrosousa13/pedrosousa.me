@@ -29,6 +29,9 @@ export async function getProjects(): Promise<Project[]> {
 
 export const isFeatured = (p: Project) => p.data.featured !== undefined;
 
+// Text colour on a Project's colour, by its ink.
+export const INK = { dark: "#111214", light: "#f2f6f5" } as const;
+
 // The Project's Post, only once it is published.
 export async function getProjectPost(
   project: Project
