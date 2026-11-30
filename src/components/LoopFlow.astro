@@ -1,0 +1,47 @@
+---
+// The loop as one row: step names joined by arrows, and a mark after the last
+// step for the next ticket. The parent sets --dim (arrows) and --end (Merge).
+import { LOOP } from "../data/loop";
+---
+
+<ol class="flow">
+  {LOOP.map(step => <li>{step}</li>)}
+</ol>
+
+<style>
+  .flow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 14px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font: 700 clamp(26px, 4vw, 52px) / 1.1 var(--sans);
+    letter-spacing: -0.04em;
+  }
+
+  li {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+  }
+
+  li + li::before,
+  li:last-child::after {
+    color: var(--dim);
+    font-weight: 400;
+  }
+
+  li + li::before {
+    content: "→" / "";
+  }
+
+  li:last-child {
+    color: var(--end);
+  }
+
+  li:last-child::after {
+    content: "↺" / "";
+  }
+</style>

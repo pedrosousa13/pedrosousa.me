@@ -1,0 +1,50 @@
+---
+// About's "How I work": the loop as one row on a dark band.
+import LoopFlow from "@components/LoopFlow.astro";
+---
+
+<section class="band" id="how-i-work" aria-labelledby="band-title">
+  <div class="wrap inner">
+    <h2 id="band-title">How I work</h2>
+    <LoopFlow />
+    <p>
+      Factory is open source and drives Claude Code, Codex or Pi.{" "}
+      <b>The model writes the code; the protocol decides when it is done.</b>
+    </p>
+  </div>
+</section>
+
+<style>
+  .band {
+    --dim: var(--mist);
+    --end: #ff8a6b;
+    margin-top: 96px;
+    background: var(--night);
+    color: var(--chalk);
+  }
+
+  .inner {
+    display: grid;
+    gap: 28px;
+    padding-block: 72px;
+  }
+
+  h2 {
+    margin: 0;
+    font: 800 clamp(34px, 5vw, 76px) / 0.95 var(--sans);
+    letter-spacing: -0.05em;
+  }
+
+  p {
+    margin: 0;
+    max-width: 52ch;
+    font-size: 17px;
+    line-height: 1.45;
+    color: var(--mist);
+  }
+
+  b {
+    color: var(--chalk);
+    font-weight: 500;
+  }
+</style>
