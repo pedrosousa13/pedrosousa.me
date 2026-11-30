@@ -33,7 +33,7 @@ export default defineConfig({
     ],
     shikiConfig: {
       themes: {
-        light: "gruvbox-light-soft",
+        light: "github-light-default",
         dark: "vesper",
       },
       wrap: true,
