@@ -90,7 +90,7 @@ const viewport =
     border-radius: 4px;
     background: #fff;
     font: 500 clamp(8px, 1.6cqi, 11px) / 1.4 var(--mono);
-    color: #7a8090;
+    color: #5a6070;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -111,7 +111,14 @@ const viewport =
 
   .terminal .chrome span {
     background: none;
-    color: #6b7286;
+    color: #8b93a7;
+  }
+
+  /* Too small to read in a narrow box, such as a card or a Wall tile. */
+  @container (max-width: 560px) {
+    .chrome span {
+      display: none;
+    }
   }
 
   .vp {
