@@ -74,6 +74,12 @@ const isCurrent = (href: string) =>
     view-transition-name: site-name;
   }
 
+  /* On home the header scrolls away with the hero, so its name would fly in
+     from off screen. It fades with the page instead. */
+  .overlay .me {
+    view-transition-name: none;
+  }
+
   ul {
     display: flex;
     flex-wrap: wrap;
