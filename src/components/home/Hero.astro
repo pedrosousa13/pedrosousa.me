@@ -1,5 +1,5 @@
 ---
-// The home opener: the name, then "builds <kind>." The kind changes every few
+// The home opener: the name, then "I build <kind>." The kind changes every few
 // seconds and the hero fades to the colour of a Project of that kind. Without
 // JavaScript, or with reduced motion, it shows the first kind and stays.
 import { HERO_KINDS } from "../../data/hero";
@@ -27,9 +27,9 @@ const [first] = kinds;
   <h1 id="hero-title">Pedro Sousa</h1>
   <p class="builds">
     <span class="sr-only">
-      builds {kinds.map(k => k.kind).join(", ")}.
+      I build {kinds.map(k => k.kind).join(", ")}.
     </span>
-    <span class="verb" aria-hidden="true">builds</span>{" "}
+    <span class="verb" aria-hidden="true">I build</span>{" "}
     <span class="kind" aria-hidden="true" data-kind>{first.kind}.</span>
   </p>
   <p class="btns">

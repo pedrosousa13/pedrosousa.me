@@ -1,4 +1,4 @@
-// The home hero's rotating line, "builds <kind>.". Each kind takes the colour
+// The home hero's rotating line, "I build <kind>.". Each kind takes the colour
 // of one Project of that kind, so the hero changes colour with the word.
 export const HERO_KINDS = [
   { kind: "React packages", project: "deck-cool" },
