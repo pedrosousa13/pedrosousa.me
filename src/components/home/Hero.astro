@@ -1,7 +1,8 @@
 ---
-// The home opener: the name, then "I build <kind>." The kind changes every few
-// seconds and the hero fades to the colour of a Project of that kind. Without
-// JavaScript, or with reduced motion, it shows the first kind and stays.
+// The home opener: the name, then "I build <kind>." It starts broad, then the
+// kind changes every few seconds and the hero fades to the colour of a Project
+// of that kind. Without JavaScript, or with reduced motion, it shows the
+// opening line and stays.
 import { HERO_KINDS } from "../../data/hero";
 import { INK, type Project } from "@lib/content";
 
@@ -27,7 +28,7 @@ const [first] = kinds;
   <h1 id="hero-title">Pedro Sousa</h1>
   <p class="builds">
     <span class="sr-only">
-      I build {kinds.map(k => k.kind).join(", ")}.
+      I build {kinds.slice(1).map(k => k.kind).join(", ")}.
     </span>
     <span class="verb" aria-hidden="true">I build</span>{" "}
     <span class="kind" aria-hidden="true" data-kind>{first.kind}.</span>
@@ -52,13 +53,15 @@ const [first] = kinds;
   const kinds: { kind: string; bg: string; fg: string }[] = JSON.parse(
     hero.querySelector("[data-kinds]")!.textContent!
   );
-  const root = document.documentElement.style;
-  const HOLD = 2600;
+  const html = document.documentElement;
+  const root = html.style;
+  const HOLD = 3200;
   const FADE = 350;
   let i = 0;
   let timer: ReturnType<typeof setInterval> | undefined;
   let paused = false;
   let visible = true;
+  let fg = kinds[0].fg;
 
   const show = (k: (typeof kinds)[number]) => {
     word.classList.add("out");
@@ -66,6 +69,12 @@ const [first] = kinds;
       word.textContent = `${k.kind}.`;
       root.setProperty("--hero-bg", k.bg);
       root.setProperty("--hero-fg", k.fg);
+      if (k.fg !== fg) {
+        html.classList.remove("hero-flip");
+        void html.offsetWidth;
+        html.classList.add("hero-flip");
+        fg = k.fg;
+      }
       word.classList.replace("out", "in");
       void word.offsetWidth;
       word.classList.remove("in");
@@ -98,6 +107,28 @@ const [first] = kinds;
 </script>
 
 <style>
+  /* The background fades slowly. The text colour can't fade with it: going
+     from a light Project to a dark one, both would pass the same grey at the
+     same moment and the text would vanish. It flips at once, halfway, where
+     either ink reads on the background, and the text dips out around the
+     flip so it doesn't jump. */
+  :global(:root) {
+    --hero-fade: 1.5s;
+    --hero-flip: 0s calc(var(--hero-fade) / 2);
+  }
+
+  :global(.hero-flip) .hero > *,
+  :global(.hero-flip .site.overlay nav) {
+    animation: hero-dip 500ms calc(var(--hero-fade) / 2 - 250ms) ease-in-out
+      both;
+  }
+
+  @keyframes hero-dip {
+    50% {
+      opacity: 0;
+    }
+  }
+
   .hero {
     position: relative;
     display: grid;
@@ -110,8 +141,8 @@ const [first] = kinds;
     color: var(--hero-fg);
     text-align: center;
     transition:
-      background-color 1s var(--ease),
-      color 1s var(--ease);
+      background-color var(--hero-fade) ease-in-out,
+      color var(--hero-flip);
   }
 
   h1 {
@@ -175,8 +206,8 @@ const [first] = kinds;
     border-color: var(--hero-fg);
     color: var(--hero-bg);
     transition:
-      background-color 1s var(--ease),
-      color 1s var(--ease);
+      background-color var(--hero-flip),
+      color var(--hero-fade) ease-in-out;
   }
 
   .btns a:focus-visible,
