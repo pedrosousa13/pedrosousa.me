@@ -56,29 +56,46 @@ const [first] = kinds;
   const html = document.documentElement;
   const root = html.style;
   const HOLD = 3200;
-  const FADE = 350;
+  // The word changes when the ink flips, halfway through the background fade,
+  // so the text changes once, in its new colour.
+  const css = getComputedStyle(html);
+  const MID = (parseFloat(css.getPropertyValue("--hero-fade")) * 1000) / 2;
+  const DIP = parseFloat(css.getPropertyValue("--hero-dip"));
   let i = 0;
   let timer: ReturnType<typeof setInterval> | undefined;
   let paused = false;
   let visible = true;
   let fg = kinds[0].fg;
 
+  // The word's width animates to the new word's, so "I build" glides over
+  // instead of jumping.
+  word.addEventListener("transitionend", e => {
+    if (e.propertyName === "width") word.style.width = "";
+  });
+
+  const swap = (k: (typeof kinds)[number]) => {
+    const from = word.offsetWidth;
+    word.textContent = `${k.kind}.`;
+    word.style.width = "";
+    const to = word.offsetWidth;
+    word.style.width = `${from}px`;
+    word.classList.replace("out", "in");
+    void word.offsetWidth;
+    word.classList.remove("in");
+    word.style.width = `${to}px`;
+  };
+
   const show = (k: (typeof kinds)[number]) => {
-    word.classList.add("out");
-    setTimeout(() => {
-      word.textContent = `${k.kind}.`;
-      root.setProperty("--hero-bg", k.bg);
-      root.setProperty("--hero-fg", k.fg);
-      if (k.fg !== fg) {
-        html.classList.remove("hero-flip");
-        void html.offsetWidth;
-        html.classList.add("hero-flip");
-        fg = k.fg;
-      }
-      word.classList.replace("out", "in");
-      void word.offsetWidth;
-      word.classList.remove("in");
-    }, FADE);
+    root.setProperty("--hero-bg", k.bg);
+    root.setProperty("--hero-fg", k.fg);
+    if (k.fg !== fg) {
+      html.classList.remove("hero-flip");
+      void html.offsetWidth;
+      html.classList.add("hero-flip");
+      fg = k.fg;
+    }
+    setTimeout(() => word.classList.add("out"), MID - DIP / 2);
+    setTimeout(() => swap(k), MID);
   };
 
   const tick = () => {
@@ -115,16 +132,19 @@ const [first] = kinds;
   :global(:root) {
     --hero-fade: 1.5s;
     --hero-flip: 0s calc(var(--hero-fade) / 2);
+    --hero-dip: 300ms;
   }
 
   :global(.hero-flip) .hero > *,
   :global(.hero-flip .site.overlay nav) {
-    animation: hero-dip 500ms calc(var(--hero-fade) / 2 - 250ms) ease-in-out
-      both;
+    animation: hero-dip calc(var(--hero-dip) * 1.5)
+      calc(var(--hero-fade) / 2 - var(--hero-dip) / 2) ease-in-out both;
   }
 
+  /* Out quickly to the flip, back in a little slower, as the background
+     moves on from the halfway grey. */
   @keyframes hero-dip {
-    50% {
+    33% {
       opacity: 0;
     }
   }
@@ -164,9 +184,23 @@ const [first] = kinds;
 
   .kind {
     display: inline-block;
+    white-space: nowrap;
     transition:
-      opacity 0.35s,
-      transform 0.35s var(--ease);
+      opacity calc(var(--hero-dip) / 2),
+      transform calc(var(--hero-dip) / 2) var(--ease),
+      width calc(var(--hero-dip) * 1.5) var(--ease);
+  }
+
+  /* On a phone the longer kinds don't fit beside "I build", and the line
+     would grow and shrink. The kind always takes its own line there. */
+  @media (max-width: 480px) {
+    .builds {
+      justify-self: stretch;
+    }
+
+    .verb {
+      display: block;
+    }
   }
 
   .kind:global(.out) {
