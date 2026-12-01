@@ -216,6 +216,15 @@ svg {
   color: var(--grey);
 }
 
+/* Small text links get a finger-sized tap area without moving anything:
+   the padding grows the hit area and the negative margin takes it back out
+   of the layout. */
+.back,
+a.lbl {
+  padding-block: 12px;
+  margin-block: -12px;
+}
+
 .back:hover {
   color: var(--ink);
 }
