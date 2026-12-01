@@ -37,6 +37,15 @@ const { media, sizes, eager, decorative } = Astro.props;
 
   :global(.media.box) > .paper {
     inset: 6%;
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  }
+
+  /* In a box the art shrinks to fit the paper; it used to keep its own height
+     and spill out of a wide one. */
+  :global(.media.box) > .paper img {
+    width: auto;
+    height: auto;
+    max-height: 100%;
   }
 
   img {
