@@ -1,25 +1,12 @@
 import satori, { type SatoriOptions } from "satori";
 import { Resvg } from "@resvg/resvg-js";
 import { type CollectionEntry } from "astro:content";
+import geistMono from "@fontsource-variable/geist-mono/files/geist-mono-latin-wght-normal.woff2?inline";
+import interTight800 from "./og-templates/inter-tight-latin-800.woff2?inline";
 import postOgImage from "./og-templates/post";
 
-const fetchFonts = async () => {
-  // Regular Font
-  const fontFileRegular = await fetch(
-    "https://www.1001fonts.com/download/font/ibm-plex-mono.regular.ttf"
-  );
-  const fontRegular: ArrayBuffer = await fontFileRegular.arrayBuffer();
-
-  // Bold Font
-  const fontFileBold = await fetch(
-    "https://www.1001fonts.com/download/font/ibm-plex-mono.bold.ttf"
-  );
-  const fontBold: ArrayBuffer = await fontFileBold.arrayBuffer();
-
-  return { fontRegular, fontBold };
-};
-
-const { fontRegular, fontBold } = await fetchFonts();
+const fontBuffer = (url: string) =>
+  Buffer.from(url.slice(url.indexOf(",") + 1), "base64");
 
 const options: SatoriOptions = {
   width: 1200,
@@ -27,15 +14,17 @@ const options: SatoriOptions = {
   embedFont: true,
   fonts: [
     {
-      name: "Red Hat Mono",
-      data: fontRegular,
-      weight: 400,
+      name: "Inter Tight",
+      // Satori renders variable fonts at their default weight. Pin wght=800
+      // from the site's Inter Tight Latin font with fonttools varLib.instancer.
+      data: fontBuffer(interTight800),
+      weight: 800,
       style: "normal",
     },
     {
-      name: "Red Hat Mono",
-      data: fontBold,
-      weight: 600,
+      name: "Geist Mono",
+      data: fontBuffer(geistMono),
+      weight: 400,
       style: "normal",
     },
   ],

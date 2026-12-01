@@ -5,7 +5,7 @@ export const SITE: Site = {
   author: "Pedro Sousa",
   desc: "I build the content infrastructure behind large multilingual websites, and tools for data that outgrew its container.",
   title: "Pedro Sousa",
-  ogImage: "psousa-dev-og-image.png",
+  ogImage: "og-image.png",
   lightAndDarkMode: true,
   postPerPage: 3,
   postsArchivePerPage: 10,

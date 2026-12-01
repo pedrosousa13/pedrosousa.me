@@ -1,64 +1,66 @@
 import type { CollectionEntry } from "astro:content";
+import { SITE } from "@config";
+
+const domain = new URL(SITE.website).hostname.toUpperCase();
+const label = {
+  fontFamily: "Geist Mono",
+  fontSize: 26,
+  letterSpacing: "0.08em",
+};
+const rule = "2px solid #111214";
 
 export default (post: CollectionEntry<"blog">) => {
   return (
     <div
       style={{
-        background: "#20242e",
-        color: "#dde1e8",
+        background: "#D3A596",
+        color: "#111214",
         width: "100%",
         height: "100%",
+        boxSizing: "border-box",
         display: "flex",
         flexDirection: "column",
         justifyContent: "space-between",
-        padding: "56px 64px",
+        padding: "56px 72px",
       }}
     >
-      <div style={{ display: "flex", fontSize: 30, color: "#949aa8" }}>
-        -- pedrosousa.me
-      </div>
-
       <div
         style={{
-          display: "flex",
-          alignItems: "center",
-          maxHeight: "60%",
-          overflow: "hidden",
+          ...label,
+          borderBottom: rule,
+          paddingBottom: 16,
         }}
       >
-        <p
-          style={{
-            fontSize: 68,
-            fontWeight: "bold",
-            lineHeight: 1.25,
-            margin: 0,
-          }}
-        >
-          {post.data.title}
-          <span
-            style={{
-              display: "flex",
-              width: 30,
-              height: 58,
-              marginLeft: 18,
-              background: "#ff8534",
-            }}
-          />
-        </p>
+        {domain}
       </div>
+
+      <p
+        style={{
+          fontFamily: "Inter Tight",
+          fontSize: 84,
+          fontWeight: 800,
+          lineHeight: 0.98,
+          letterSpacing: "-0.015em",
+          margin: 0,
+          overflowWrap: "break-word",
+          textWrap: "balance",
+          lineClamp: 4,
+        }}
+      >
+        {post.data.title}
+      </p>
 
       <div
         style={{
           display: "flex",
           justifyContent: "space-between",
           alignItems: "center",
-          borderTop: "2px solid #363c4a",
-          paddingTop: "28px",
-          fontSize: 30,
-          color: "#949aa8",
+          ...label,
+          borderTop: rule,
+          paddingTop: 16,
         }}
       >
-        <span>-- {post.data.author}</span>
+        <span>{post.data.author.toUpperCase()}</span>
         <span>{post.data.pubDatetime.toISOString().slice(0, 10)}</span>
       </div>
     </div>
