@@ -93,6 +93,47 @@ const socialImageURL = ogImage ? new URL(ogImage, Astro.site).href : undefined;
     <meta name="twitter:description" content={description} />
     {socialImageURL && <meta name="twitter:image" content={socialImageURL} />}
     <slot name="head" />
+    <!-- Lists name every card's image and title for the morph. Only the card
+         that links to the page on the other end of this navigation, and only
+         if it is on screen, keeps its name. Otherwise going between two lists
+         flies every card across, or in from off screen. A list that keeps a
+         card on reveal is being returned to, so the transition gets the type
+         "close" and global.css shrinks the page's copy into the card. Inline
+         in <head> so pagereveal is heard before the new page first paints. -->
+    <script is:inline>
+      (() => {
+        const path = url => url && new URL(url).pathname.replace(/\/$/, "");
+        const morphOnly = url => {
+          const other = path(url);
+          let kept = false;
+          for (const el of document.querySelectorAll(
+            'a[href] [style*="view-transition-name"]'
+          )) {
+            el.dataset.vt ??= el.style.viewTransitionName;
+            const box = el.getBoundingClientRect();
+            const keep =
+              path(el.closest("a").href) === other &&
+              box.bottom > 0 &&
+              box.top < innerHeight &&
+              box.right > 0 &&
+              box.left < innerWidth;
+            el.style.viewTransitionName = keep ? el.dataset.vt : "none";
+            kept ||= keep;
+          }
+          return kept;
+        };
+        addEventListener("pageswap", e => {
+          if (e.viewTransition) morphOnly(e.activation?.entry.url);
+        });
+        addEventListener("pagereveal", e => {
+          if (
+            e.viewTransition &&
+            morphOnly(window.navigation?.activation?.from?.url)
+          )
+            e.viewTransition.types?.add("close");
+        });
+      })();
+    </script>
     <!-- Self-hosted Plausible: no cookies, no personal data. It loads only on
          the live site, so previews and local builds send nothing. -->
     <script is:inline>

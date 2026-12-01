@@ -334,33 +334,40 @@ span.btn.alt:hover {
   animation-timing-function: var(--ease);
 }
 
-/* The old page leaves before the new one arrives, so the two never show
-   half-faded on top of each other. */
+/* A short crossfade. Fading the old page out before the new one came in let
+   the blank canvas show between them, a white flash after the coloured hero. */
 ::view-transition-old(root) {
-  animation: 120ms var(--ease) both vt-out;
+  animation: 200ms ease both vt-out;
 }
 
 ::view-transition-new(root) {
-  animation: 240ms 80ms var(--ease) both vt-in;
+  animation: 200ms ease both vt-in;
 }
 
-/* A morphing image or title drops its old snapshot at once and moves only the
-   new one: scaling the old card image or the small title up into the page
-   showed both, blurred and doubled. */
-::view-transition-old(*.project-media) {
+/* A morphing title hands its old snapshot over to the new one at the start
+   and moves only the new one: scaling the small title up into the page
+   showed both, blurred and doubled. The quick crossfade hides what scaling
+   can't match, like a title wrapping differently. */
+::view-transition-old(*.project-title),
+::view-transition-old(*.post-title) {
   animation: 90ms linear both vt-out;
 }
 
-::view-transition-old(*.project-title),
-::view-transition-old(*.post-title) {
-  animation: none;
-  opacity: 0;
-}
-
-::view-transition-new(*.project-media),
 ::view-transition-new(*.project-title),
 ::view-transition-new(*.post-title) {
-  animation: none;
+  animation: 90ms linear both vt-in;
+}
+
+/* A card and the page lay a cover out differently (a browser frame keeps its
+   width, a phone its height), so no scaling of one lines up with the other
+   and any quick handover jumps. The two crossfade on the move's own curve
+   instead, so the fade is done when the box settles. The panel colour is the same on both, so it stays solid. */
+::view-transition-old(*.project-media) {
+  animation: var(--dur) var(--ease) both vt-out;
+}
+
+::view-transition-new(*.project-media) {
+  animation: var(--dur) var(--ease) both vt-in;
 }
 
 /* The card is 4:3 and the hero 2:1: crop to the moving box, don't stretch. */
@@ -373,6 +380,45 @@ span.btn.alt:hover {
 ::view-transition-image-pair(*.project-media) {
   overflow: clip;
   border-radius: 6px;
+}
+
+/* Crossfades add the two copies' light, so where both are opaque the result
+   stays opaque all the way. Blended normally they are only 75% opaque
+   halfway, and what's behind shows through. */
+::view-transition-image-pair(root),
+::view-transition-image-pair(*.project-media) {
+  isolation: isolate;
+}
+
+::view-transition-old(root),
+::view-transition-new(root),
+::view-transition-old(*.project-media),
+::view-transition-new(*.project-media) {
+  mix-blend-mode: plus-lighter;
+}
+
+/* Going back to a list it is the other way round: the page's large title
+   shrinks into the card, and the card's own copy takes over at the end.
+   Growing the small card copy up to the page's size showed it huge and
+   blurred. */
+html:active-view-transition-type(close)::view-transition-old(*.project-title),
+html:active-view-transition-type(close)::view-transition-old(*.post-title) {
+  animation: 120ms calc(var(--dur) - 120ms) linear both vt-out;
+}
+
+html:active-view-transition-type(close)::view-transition-new(*.project-title),
+html:active-view-transition-type(close)::view-transition-new(*.post-title) {
+  animation: 120ms calc(var(--dur) - 120ms) linear both vt-in;
+}
+
+/* An image or title with no partner on the other page fades with the page
+   rather than vanishing or popping in over it. */
+::view-transition-old(*):only-child {
+  animation: 200ms ease both vt-out;
+}
+
+::view-transition-new(*):only-child {
+  animation: 200ms ease both vt-in;
 }
 
 @keyframes vt-out {

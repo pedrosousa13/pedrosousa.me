@@ -6,6 +6,9 @@ export type VtKind = "project-media" | "project-title" | "post-title";
 export const vt = (kind: VtKind, slug: string) => ({
   viewTransitionName: `${kind}-${slug.replace(/[^a-zA-Z0-9-]/g, "-")}`,
   viewTransitionClass: kind,
+  // The morph scales a snapshot by its box's width. A title's box hugs its
+  // text, so it scales by type size, not by how wide its column is.
+  ...(kind !== "project-media" && { width: "fit-content" }),
 });
 
 export type Vt = ReturnType<typeof vt>;

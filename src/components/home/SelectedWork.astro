@@ -128,9 +128,12 @@ const pad = (n: number) => String(n).padStart(2, "0");
   };
 
   // Tabbing to a card that is off to the side scrolls the page to it, instead
-  // of letting the browser scroll the clipped pin sideways.
+  // of letting the browser scroll the clipped pin sideways. A click focuses the
+  // card too, but it is already in view, and jumping there before the page
+  // changes breaks the morph.
   track.addEventListener("focusin", event => {
     if (!gal.classList.contains("is-pinned")) return;
+    if (!(event.target as Element).matches(":focus-visible")) return;
     pin.scrollLeft = 0;
     const i = slides.findIndex(slide => slide.contains(event.target as Node));
     const top = gal.getBoundingClientRect().top + scrollY;
