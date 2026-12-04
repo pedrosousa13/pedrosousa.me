@@ -1,0 +1,26 @@
+---
+name: Scrunch
+kind: macOS app
+status: released
+summary: Smaller images, right from the clipboard.
+color: "#F3C27A"
+featured: 1
+site: { label: scrunch.pedrosousa.me, url: "https://scrunch.pedrosousa.me/" }
+links:
+  - { label: GitHub, url: "https://github.com/pedrosousa13/scrunch" }
+  - { label: Homebrew tap, url: "https://github.com/pedrosousa13/homebrew-tap" }
+cover:
+  type: type-card
+  label: after each copy
+  rows:
+    - [Screenshot, Shrunk · Undo]
+    - [Already small, Already optimal]
+    - [From a password manager, Skipped]
+  foot: ["⌃⇧C optimize clipboard", Restore original]
+---
+
+Scrunch is a menu bar app for macOS. Copy a screenshot or an image, and in under a second a lighter copy that looks the same replaces it on the clipboard. Images copied as files in Finder shrink too.
+
+The whole app is one menu: your last results, a way to restore any original, and a switch to pause. After each copy, a small capsule under the menu bar says what it did, then goes away. Images from password managers are left alone.
+
+Nothing leaves the Mac. Images are decoded in a sandboxed helper that cannot reach the network, and the app has no account and no analytics.
